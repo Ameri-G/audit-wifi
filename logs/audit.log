@@ -1,0 +1,62 @@
+[2025-06-23 20:45:42] INFO: SCAN: 14 networks found
+[2025-06-23 20:53:22] INFO: SCAN: 10 networks found
+[2025-06-23 20:56:55] INFO: ATTACK: DEAUTH on 1C:57:3E:D1:F3:20 - SUCCESS
+[2025-06-23 21:06:55] INFO: ATTACK: DEAUTH on 1C:57:3E:D1:F3:20 - SUCCESS
+[2025-06-23 21:07:49] INFO: SCAN: 12 networks found
+[2025-06-23 21:09:01] INFO: ATTACK: DEAUTH on 1C:57:3E:D1:F3:20 - SUCCESS
+[2025-06-23 21:34:16] INFO: SCAN: 11 networks found
+[2025-06-23 21:35:02] INFO: ATTACK: DEAUTH on 1C:57:3E:D1:F3:20 - SUCCESS
+[2025-06-23 21:35:56] INFO: SCAN: 13 networks found
+[2025-06-23 21:57:20] INFO: ATTACK: WPA on 1C:57:3E:D1:F3:20 - FAILED
+[2025-06-23 23:26:11] INFO: SCAN: 13 networks found
+[2025-06-24 20:08:31] INFO: SCAN: 4 networks found
+[2025-06-24 20:40:49] INFO: SCAN: 4 networks found
+[2025-06-24 21:18:00] INFO: SCAN: 5 networks found
+[2025-06-24 21:19:21] INFO: ATTACK: WPA on B6:EA:B3:8B:C9:C9 - FAILED
+[2025-06-24 21:24:01] INFO: ATTACK: WEP on B6:EA:B3:8B:C9:C9 - FAILED
+[2025-06-24 21:28:23] INFO: SCAN: 5 networks found
+[2025-06-24 21:29:01] INFO: ATTACK: WPA on 1E:DC:05:16:6A:DF - FAILED
+[2025-06-24 21:37:43] INFO: SCAN: 4 networks found
+[2025-06-24 21:38:35] INFO: SCAN: 5 networks found
+[2025-06-24 21:39:04] INFO: ATTACK: WPA on 06:C7:B3:39:01:67 - FAILED
+[2025-06-25 12:55:21] INFO: SCAN: 4 networks found
+[2025-06-25 12:56:01] ERROR: Erreur API attaque: 'WPAAttack' object has no attribute 'attack_wpa'
+[2025-06-25 12:56:09] INFO: SCAN: 4 networks found
+[2025-06-25 13:01:14] INFO: SCAN: 4 networks found
+[2025-06-25 13:01:32] ERROR: Erreur API attaque: 'WPAAttack' object has no attribute 'attack_wpa'
+[2025-06-25 13:06:31] INFO: SCAN: 4 networks found
+[2025-06-25 13:06:40] ERROR: Erreur API attaque: 'WPAAttack' object has no attribute 'attack_wpa'
+[2025-06-25 13:13:23] INFO: SCAN: 5 networks found
+[2025-06-25 13:13:33] ERROR: Erreur API attaque: 'WPAAttack' object has no attribute 'attack_wpa'
+[2025-06-25 13:13:37] ERROR: Erreur API attaque: 'WPAAttack' object has no attribute 'attack_wpa'
+[2025-06-25 13:22:30] INFO: SCAN: 5 networks found
+[2025-06-25 13:24:18] ERROR: Erreur API attaque: 'WPAAttack' object has no attribute 'attack_wpa'
+[2025-06-25 13:24:34] ERROR: Erreur API attaque: 'WPAAttack' object has no attribute 'attack_wpa'
+[2025-06-25 13:25:07] INFO: ATTACK: DEAUTH on 3A:41:DF:13:F0:34 - SUCCESS
+[2025-06-25 13:31:20] INFO: SCAN: 5 networks found
+[2025-06-25 13:31:41] ERROR: Erreur API attaque: 'WPAAttack' object has no attribute 'attack_wpa'
+[2025-06-25 13:31:46] INFO: ATTACK: DEAUTH on 3A:41:DF:13:F0:34 - SUCCESS
+[2025-06-26 19:35:46] INFO: SCAN: 29 networks found
+[2025-06-26 19:36:11] ERROR: Erreur API attaque: 'WPAAttack' object has no attribute 'attack_wpa'
+[2025-06-26 19:38:59] INFO: SCAN: 28 networks found
+[2025-06-26 19:39:37] ERROR: Erreur API attaque: 'WPAAttack' object has no attribute 'attack_wpa'
+[2025-06-26 19:40:00] INFO: ATTACK: DEAUTH on 4E:A2:F1:DA:F5:82 - SUCCESS
+[2025-06-29 14:57:53] INFO: SCAN: 0 networks found
+[2025-06-30 21:28:16] ERROR: Erreur scan WiFi: AuditLogger.log_scan() takes 2 positional arguments but 5 were given
+[2025-06-30 21:57:52] INFO: ATTACK: WPA_CRACK on 1C:57:3E:D1:F3:20 - FAILED
+[2025-06-30 22:29:02] INFO: ATTACK: PORT_SCAN on 1C:57:3E:D1:F3:20 - SUCCESS
+[2025-06-30 22:36:54] INFO: ATTACK: PORT_SCAN on 1C:57:3E:D1:F3:20 - SUCCESS
+[2025-06-30 23:13:10] INFO: ATTACK: PORT_SCAN on 1C:57:3E:D1:F3:20 - SUCCESS
+[2025-06-30 23:25:52] INFO: ATTACK: PORT_SCAN on 1C:57:3E:D1:F3:20 - SUCCESS
+[2025-07-01 20:20:42] INFO: ATTACK: PORT_SCAN on 24:95:04:DD:1A:74 - SUCCESS
+[2025-07-01 20:39:40] INFO: ATTACK: WPA_CRACK on EA:DE:D9:4E:C4:B6 - SUCCESS
+[2025-07-01 20:51:28] INFO: ATTACK: WPA_CRACK on EA:DE:D9:4E:C4:B6 - FAILED
+[2025-07-03 15:35:06] INFO: ATTACK: WPA_ENHANCED on C2:08:B7:4C:D9:53 - SUCCESS
+[2025-07-03 16:22:36] INFO: ATTACK: WPA_ENHANCED on 1E:10:27:73:D4:29 - SUCCESS
+[2025-07-03 18:33:39] INFO: ATTACK: WPS_ONESHOT on 00:11:22:33:44:55 - SUCCESS
+[2025-07-03 18:37:45] INFO: ATTACK: WEP on 00:11:22:33:44:55 - FAILED
+[2025-07-03 18:42:38] INFO: ATTACK: WPS_ONESHOT on 00:11:22:33:44:55 - SUCCESS
+[2025-07-03 18:51:46] INFO: ATTACK: WEP on 00:11:22:33:44:55 - SUCCESS
+[2025-07-03 20:22:08] INFO: ATTACK: WEP on 1C:57:3E:D1:F3:20 - SUCCESS
+[2025-07-03 20:24:17] INFO: ATTACK: WEP on 1C:57:3E:D1:F3:20 - SUCCESS
+[2025-07-04 00:18:50] [ERROR] Erreur API attaque: 'EvilTwinAttack' object has no attribute 'create_evil_twin'

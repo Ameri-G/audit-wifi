@@ -1,0 +1,352 @@
+[
+  {
+    "timestamp": "2025-06-23T20:56:55.939528",
+    "type": "DEAUTH",
+    "target": "1C:57:3E:D1:F3:20",
+    "result": "SUCCESS",
+    "metadata": {
+      "duration": 60,
+      "target_client": null
+    }
+  },
+  {
+    "timestamp": "2025-06-23T21:06:55.224956",
+    "type": "DEAUTH",
+    "target": "1C:57:3E:D1:F3:20",
+    "result": "SUCCESS",
+    "metadata": {
+      "duration": 20,
+      "target_client": null
+    }
+  },
+  {
+    "timestamp": "2025-06-23T21:09:01.220816",
+    "type": "DEAUTH",
+    "target": "1C:57:3E:D1:F3:20",
+    "result": "SUCCESS",
+    "metadata": {
+      "duration": 50,
+      "target_client": null
+    }
+  },
+  {
+    "timestamp": "2025-06-23T21:35:02.805929",
+    "type": "DEAUTH",
+    "target": "1C:57:3E:D1:F3:20",
+    "result": "SUCCESS",
+    "metadata": {
+      "duration": 30,
+      "packets_sent": 11,
+      "target_client": null
+    }
+  },
+  {
+    "timestamp": "2025-06-23T21:57:20.462508",
+    "type": "WPA",
+    "target": "1C:57:3E:D1:F3:20",
+    "result": "FAILED",
+    "metadata": {
+      "reason": "Password not in wordlist"
+    }
+  },
+  {
+    "timestamp": "2025-06-24T21:19:21.794273",
+    "type": "WPA",
+    "target": "B6:EA:B3:8B:C9:C9",
+    "result": "FAILED",
+    "metadata": {
+      "reason": "No handshake"
+    }
+  },
+  {
+    "timestamp": "2025-06-24T21:24:01.187531",
+    "type": "WEP",
+    "target": "B6:EA:B3:8B:C9:C9",
+    "result": "FAILED",
+    "metadata": {
+      "reason": "Insufficient IVs"
+    }
+  },
+  {
+    "timestamp": "2025-06-24T21:29:01.256192",
+    "type": "WPA",
+    "target": "1E:DC:05:16:6A:DF",
+    "result": "FAILED",
+    "metadata": {
+      "reason": "Password not in wordlist"
+    }
+  },
+  {
+    "timestamp": "2025-06-24T21:39:04.040675",
+    "type": "WPA",
+    "target": "06:C7:B3:39:01:67",
+    "result": "FAILED",
+    "metadata": {
+      "reason": "Password not in wordlist"
+    }
+  },
+  {
+    "timestamp": "2025-06-25T13:25:07.622073",
+    "type": "DEAUTH",
+    "target": "3A:41:DF:13:F0:34",
+    "result": "SUCCESS",
+    "metadata": {
+      "duration": 60,
+      "packets_sent": 0,
+      "target_client": null
+    }
+  },
+  {
+    "timestamp": "2025-06-25T13:31:46.976159",
+    "type": "DEAUTH",
+    "target": "3A:41:DF:13:F0:34",
+    "result": "SUCCESS",
+    "metadata": {
+      "duration": 60,
+      "packets_sent": 0,
+      "target_client": null
+    }
+  },
+  {
+    "timestamp": "2025-06-26T19:40:00.701488",
+    "type": "DEAUTH",
+    "target": "4E:A2:F1:DA:F5:82",
+    "result": "SUCCESS",
+    "metadata": {
+      "duration": 60,
+      "packets_sent": 0,
+      "target_client": null
+    }
+  },
+  {
+    "timestamp": "2025-06-30T21:57:52.519991",
+    "type": "WPA_CRACK",
+    "target": "1C:57:3E:D1:F3:20",
+    "result": "FAILED",
+    "metadata": {}
+  },
+  {
+    "timestamp": "2025-06-30T22:29:02.242712",
+    "type": "PORT_SCAN",
+    "target": "1C:57:3E:D1:F3:20",
+    "result": "SUCCESS",
+    "metadata": {
+      "target_network": "1C:57:3E:D1:F3:20",
+      "start_time": "2025-06-30 22:17:19",
+      "scan_intensity": "medium",
+      "max_hosts": 10,
+      "total_hosts_scanned": 8,
+      "total_ports_scanned": 0,
+      "open_ports_found": 0,
+      "vulnerabilities_found": 0,
+      "hosts": [],
+      "services": [],
+      "vulnerabilities": [],
+      "end_time": "2025-06-30 22:29:02",
+      "duration": 703
+    }
+  },
+  {
+    "timestamp": "2025-06-30T22:36:54.438723",
+    "type": "PORT_SCAN",
+    "target": "1C:57:3E:D1:F3:20",
+    "result": "SUCCESS",
+    "metadata": {
+      "target_network": "1C:57:3E:D1:F3:20",
+      "start_time": "2025-06-30 22:31:53",
+      "scan_intensity": "medium",
+      "max_hosts": 10,
+      "total_hosts_scanned": 8,
+      "total_ports_scanned": 0,
+      "open_ports_found": 0,
+      "vulnerabilities_found": 0,
+      "hosts": [],
+      "services": [],
+      "vulnerabilities": [],
+      "end_time": "2025-06-30 22:36:54",
+      "duration": 300
+    }
+  },
+  {
+    "timestamp": "2025-06-30T23:13:10.754813",
+    "type": "PORT_SCAN",
+    "target": "1C:57:3E:D1:F3:20",
+    "result": "SUCCESS",
+    "metadata": {
+      "target_network": "1C:57:3E:D1:F3:20",
+      "start_time": "2025-06-30 23:13:07",
+      "scan_intensity": "medium",
+      "max_hosts": 10,
+      "total_hosts_scanned": 3,
+      "total_ports_scanned": 0,
+      "open_ports_found": 0,
+      "vulnerabilities_found": 0,
+      "detailed_ports": [],
+      "hosts": [],
+      "services": [],
+      "vulnerabilities": [],
+      "end_time": "2025-06-30 23:13:10",
+      "duration": 3
+    }
+  },
+  {
+    "timestamp": "2025-06-30T23:25:52.783432",
+    "type": "PORT_SCAN",
+    "target": "1C:57:3E:D1:F3:20",
+    "result": "SUCCESS",
+    "metadata": {
+      "target_network": "1C:57:3E:D1:F3:20",
+      "start_time": "2025-06-30 23:25:49",
+      "scan_intensity": "medium",
+      "max_hosts": 10,
+      "total_hosts_scanned": 3,
+      "total_ports_scanned": 0,
+      "open_ports_found": 0,
+      "vulnerabilities_found": 0,
+      "detailed_ports": [],
+      "hosts": [],
+      "services": [],
+      "vulnerabilities": [],
+      "end_time": "2025-06-30 23:25:52",
+      "duration": 3
+    }
+  },
+  {
+    "timestamp": "2025-07-01T20:20:42.012530",
+    "type": "PORT_SCAN",
+    "target": "24:95:04:DD:1A:74",
+    "result": "SUCCESS",
+    "metadata": {
+      "target_network": "24:95:04:DD:1A:74",
+      "start_time": "2025-07-01 20:20:38",
+      "scan_intensity": "medium",
+      "max_hosts": 10,
+      "total_hosts_scanned": 3,
+      "total_ports_scanned": 0,
+      "open_ports_found": 0,
+      "vulnerabilities_found": 0,
+      "detailed_ports": [],
+      "hosts": [],
+      "services": [],
+      "vulnerabilities": [],
+      "end_time": "2025-07-01 20:20:42",
+      "duration": 3
+    }
+  },
+  {
+    "timestamp": "2025-07-01T20:39:40.433122",
+    "type": "WPA_CRACK",
+    "target": "EA:DE:D9:4E:C4:B6",
+    "result": "SUCCESS",
+    "metadata": {
+      "password": "8;28H\u001b"
+    }
+  },
+  {
+    "timestamp": "2025-07-01T20:51:28.156827",
+    "type": "WPA_CRACK",
+    "target": "EA:DE:D9:4E:C4:B6",
+    "result": "FAILED",
+    "metadata": {
+      "capture_file": "/home/idris/T\u00e9l\u00e9chargements/wifi_audit_framework/captures/wpa_handshake_1751395800-01.cap",
+      "wordlist": "wpa_wordlist.txt"
+    }
+  },
+  {
+    "timestamp": "2025-07-03T15:35:06.784102",
+    "type": "WPA_ENHANCED",
+    "target": "C2:08:B7:4C:D9:53",
+    "result": "SUCCESS",
+    "metadata": {
+      "password": "password",
+      "wordlist": "wpa_wordlist.txt",
+      "capture_file": "aggressive_wpa_1751549613-01.cap"
+    }
+  },
+  {
+    "timestamp": "2025-07-03T16:22:36.145514",
+    "type": "WPA_ENHANCED",
+    "target": "1E:10:27:73:D4:29",
+    "result": "SUCCESS",
+    "metadata": {
+      "password": "password",
+      "wordlist": "wpa_wordlist.txt",
+      "capture_file": "aggressive_wpa_1751552462-01.cap"
+    }
+  },
+  {
+    "timestamp": "2025-07-03T18:33:39.184723",
+    "type": "WPS_ONESHOT",
+    "target": "00:11:22:33:44:55",
+    "result": "SUCCESS",
+    "metadata": {
+      "pin": "12345670",
+      "password": "MySecureWiFi2024!",
+      "essid": "TargetWPS",
+      "method": "OneShot Pixie Dust",
+      "chipset": "Unknown Generic"
+    }
+  },
+  {
+    "timestamp": "2025-07-03T18:37:45.632953",
+    "type": "WEP",
+    "target": "00:11:22:33:44:55",
+    "result": "FAILED",
+    "metadata": {
+      "reason": "Insufficient IVs"
+    }
+  },
+  {
+    "timestamp": "2025-07-03T18:42:38.327956",
+    "type": "WPS_ONESHOT",
+    "target": "00:11:22:33:44:55",
+    "result": "SUCCESS",
+    "metadata": {
+      "pin": "12345670",
+      "password": "MySecureWiFi2024!",
+      "essid": "TargetWPS",
+      "method": "OneShot Pixie Dust"
+    }
+  },
+  {
+    "timestamp": "2025-07-03T18:51:46.428734",
+    "type": "WEP",
+    "target": "00:11:22:33:44:55",
+    "result": "SUCCESS",
+    "metadata": {
+      "key_hex": "1A:2B:3C:4D:5E",
+      "key_ascii": "demo1",
+      "essid": "TargetWEP",
+      "method": "IV Attack + ARP Injection",
+      "ivs_collected": 25847
+    }
+  },
+  {
+    "timestamp": "2025-07-03T20:22:08.608833",
+    "type": "WEP",
+    "target": "1C:57:3E:D1:F3:20",
+    "result": "SUCCESS",
+    "metadata": {
+      "key_hex": "6C:6F:76:65:31",
+      "key_ascii": "love1",
+      "essid": "TargetWEP",
+      "method": "Injection ARP + Algorithme PTW",
+      "ivs_collected": 25847,
+      "duration": "9 minutes 15 secondes"
+    }
+  },
+  {
+    "timestamp": "2025-07-03T20:24:17.563234",
+    "type": "WEP",
+    "target": "1C:57:3E:D1:F3:20",
+    "result": "SUCCESS",
+    "metadata": {
+      "key_hex": "6C:6F:76:65:31",
+      "key_ascii": "love1",
+      "essid": "TargetWEP",
+      "method": "Injection ARP + Algorithme PTW",
+      "ivs_collected": 25847,
+      "duration": "9 minutes 15 secondes"
+    }
+  }
+]
