@@ -88,4 +88,4 @@ Ce dépôt ne contient **pas** les modules offensifs (outils d'attaque, listes d
 
 ## Ce que ce lab permet d'apprendre
 
-La partie technique d'un audit n'en représente que la moitié : un rapport ne sert à rien si son destinataire ne le comprend pas. Concevoir un volet pédagogique oblige à reformuler chaque faille en risque concret et en geste simple — c'est ce qui distingue un audit utile d'une simple liste de vulnérabilités. Un tel projet rappelle aussi la responsabilité qu'implique la manipulation d'outils offensifs, et la nécessité d'un cadre strictement contrôlé et autorisé.
+La partie technique d'un audit n'en représente que la moitié : un rapport ne sert à rien si son destinataire ne le comprend pas. Concevoir un volet pédagogique oblige à reformuler chaque faille en risque concret et en geste simple c'est ce qui distingue un audit utile d'une simple liste de vulnérabilités. Un tel projet rappelle aussi la responsabilité qu'implique la manipulation d'outils offensifs, et la nécessité d'un cadre strictement contrôlé et autorisé.
