@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔍 Lab Détection d'Intrusion</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(15px);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logs-section {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .log-entry {
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 4px solid transparent;
+        }
+
+        .log-normal {
+            background: rgba(76,175,80,0.1);
+            border-left-color: #4CAF50;
+        }
+
+        .log-warning {
+            background: rgba(255,193,7,0.1);
+            border-left-color: #FFC107;
+        }
+
+        .log-critical {
+            background: rgba(244,67,54,0.1);
+            border-left-color: #f44336;
+        }
+
+        .intrusion-analysis {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .threat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .threat-item {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .threat-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .threat-item.selected {
+            border-color: #ff6b6b;
+            background: rgba(255,107,107,0.2);
+        }
+
+        .threat-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .threat-description {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .button.primary { background: #4CAF50; color: white; }
+        .button.secondary { background: #2196F3; color: white; }
+        .button:hover { transform: translateY(-2px); }
+
+        .severity-high { color: #ff6b6b; }
+        .severity-medium { color: #FFC107; }
+        .severity-low { color: #4CAF50; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-button" onclick="window.location.href='/labs'">← Retour aux Labs</button>
+            <h1>🔍 Lab Détection d'Intrusion</h1>
+            <div class="timer">⏱️ <span id="timer">08:00</span></div>
+        </div>
+
+        <div class="logs-section">
+            <h2>📋 Logs Système - Dernières 10 minutes</h2>
+            
+            <div class="log-entry log-normal">
+                [2024-07-04 18:30:15] INFO: User authentication successful - user: admin@company.com
+            </div>
+            
+            <div class="log-entry log-normal">
+                [2024-07-04 18:30:32] INFO: WiFi connection established - MAC: AA:BB:CC:DD:EE:01
+            </div>
+            
+            <div class="log-entry log-warning">
+                [2024-07-04 18:31:05] WARN: Multiple failed login attempts detected - IP: 192.168.1.50
+            </div>
+            
+            <div class="log-entry log-normal">
+                [2024-07-04 18:31:18] INFO: File access - user: john.doe, file: /documents/report.pdf
+            </div>
+            
+            <div class="log-entry log-critical">
+                [2024-07-04 18:31:45] ALERT: Unusual network traffic pattern detected - IP: 192.168.1.50
+            </div>
+            
+            <div class="log-entry log-critical">
+                [2024-07-04 18:32:01] ALERT: Potential privilege escalation attempt - user: guest
+            </div>
+            
+            <div class="log-entry log-warning">
+                [2024-07-04 18:32:15] WARN: Port scan detected from external IP: 203.45.67.89
+            </div>
+            
+            <div class="log-entry log-critical">
+                [2024-07-04 18:32:30] ALERT: Unauthorized access to admin panel - IP: 192.168.1.50
+            </div>
+            
+            <div class="log-entry log-normal">
+                [2024-07-04 18:32:45] INFO: System backup completed successfully
+            </div>
+            
+            <div class="log-entry log-critical">
+                [2024-07-04 18:33:02] ALERT: Suspicious file encryption activity detected
+            </div>
+        </div>
+
+        <div class="intrusion-analysis">
+            <h3>🚨 Analyse des Menaces</h3>
+            <p>Basé sur les logs système, identifiez les types d'intrusion en cours :</p>
+            
+            <div class="threat-grid">
+                <div class="threat-item" onclick="toggleThreat(this, 'brute_force')">
+                    <div class="threat-title">
+                        <span>🔓</span>
+                        <span>Attaque par Force Brute</span>
+                        <span class="severity-high">[ÉLEVÉ]</span>
+                    </div>
+                    <div class="threat-description">
+                        Tentatives répétées de connexion avec différents mots de passe
+                    </div>
+                </div>
+
+                <div class="threat-item" onclick="toggleThreat(this, 'privilege_escalation')">
+                    <div class="threat-title">
+                        <span>⬆️</span>
+                        <span>Escalade de Privilèges</span>
+                        <span class="severity-high">[ÉLEVÉ]</span>
+                    </div>
+                    <div class="threat-description">
+                        Tentative d'obtenir des droits administrateur non autorisés
+                    </div>
+                </div>
+
+                <div class="threat-item" onclick="toggleThreat(this, 'port_scan')">
+                    <div class="threat-title">
+                        <span>🔎</span>
+                        <span>Scan de Ports</span>
+                        <span class="severity-medium">[MOYEN]</span>
+                    </div>
+                    <div class="threat-description">
+                        Reconnaissance des services actifs sur le réseau
+                    </div>
+                </div>
+
+                <div class="threat-item" onclick="toggleThreat(this, 'unauthorized_access')">
+                    <div class="threat-title">
+                        <span>🚪</span>
+                        <span>Accès Non Autorisé</span>
+                        <span class="severity-high">[ÉLEVÉ]</span>
+                    </div>
+                    <div class="threat-description">
+                        Accès à des ressources sans autorisation appropriée
+                    </div>
+                </div>
+
+                <div class="threat-item" onclick="toggleThreat(this, 'ransomware')">
+                    <div class="threat-title">
+                        <span>🔒</span>
+                        <span>Activité Ransomware</span>
+                        <span class="severity-high">[CRITIQUE]</span>
+                    </div>
+                    <div class="threat-description">
+                        Chiffrement suspect de fichiers, possible ransomware
+                    </div>
+                </div>
+
+                <div class="threat-item" onclick="toggleThreat(this, 'ddos')">
+                    <div class="threat-title">
+                        <span>💥</span>
+                        <span>Attaque DDoS</span>
+                        <span class="severity-medium">[MOYEN]</span>
+                    </div>
+                    <div class="threat-description">
+                        Tentative de surcharge des services réseau
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="button primary" onclick="submitDetection()">✅ Soumettre l'Analyse</button>
+                <button class="button secondary" onclick="resetDetection()">🔄 Réinitialiser</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultsModal" class="results-modal" style="display:none;">
+        <div class="results-content">
+            <h2>🏆 Résultats de l'Analyse</h2>
+            <div class="score-display" id="finalScore">0</div>
+            <div id="feedback"></div>
+            <button class="button primary" onclick="closeResults()">Continuer</button>
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 480;
+        let selectedThreats = [];
+
+        // Timer
+        const timer = setInterval(() => {
+            timeLeft--;
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                submitDetection();
+            }
+        }, 1000);
+
+        function toggleThreat(element, threatType) {
+            element.classList.toggle('selected');
+            
+            if (element.classList.contains('selected')) {
+                selectedThreats.push(threatType);
+            } else {
+                selectedThreats = selectedThreats.filter(t => t !== threatType);
+            }
+        }
+
+        function submitDetection() {
+            // Menaces réellement présentes dans les logs
+            const actualThreats = [
+                'brute_force',        // Multiples tentatives de login
+                'privilege_escalation', // Tentative escalade par guest
+                'port_scan',          // Scan détecté
+                'unauthorized_access', // Accès admin panel
+                'ransomware'          // Activité de chiffrement suspect
+            ];
+
+            let score = 0;
+            let feedback = [];
+
+            // Vérifier les détections correctes
+            const correctDetections = selectedThreats.filter(t => actualThreats.includes(t));
+            const falsePositives = selectedThreats.filter(t => !actualThreats.includes(t));
+            const missedThreats = actualThreats.filter(t => !selectedThreats.includes(t));
+
+            // Calcul du score
+            score += correctDetections.length * 20; // 20 points par bonne détection
+            score -= falsePositives.length * 10;    // -10 points par faux positif
+            score -= missedThreats.length * 5;      // -5 points par menace ratée
+
+            // Feedback détaillé
+            if (correctDetections.length > 0) {
+                feedback.push(`✅ ${correctDetections.length} menace(s) correctement identifiée(s)`);
+                
+                if (correctDetections.includes('brute_force')) {
+                    feedback.push('🔓 Attaque par force brute détectée (IP: 192.168.1.50)');
+                }
+                if (correctDetections.includes('ransomware')) {
+                    feedback.push('🔒 Activité ransomware critique identifiée !');
+                }
+                if (correctDetections.includes('unauthorized_access')) {
+                    feedback.push('🚪 Accès non autorisé au panel admin détecté');
+                }
+            }
+
+            if (falsePositives.length > 0) {
+                feedback.push(`❌ ${falsePositives.length} faux positif(s)`);
+            }
+
+            if (missedThreats.length > 0) {
+                feedback.push(`⚠️ ${missedThreats.length} menace(s) non détectée(s)`);
+            }
+
+            // Bonus pour détection complète
+            if (correctDetections.length === actualThreats.length && falsePositives.length === 0) {
+                score += 50;
+                feedback.push('🎯 Analyse parfaite ! Toutes les menaces identifiées sans faux positif');
+            }
+
+            showResults(Math.max(0, score), feedback);
+        }
+
+        function showResults(score, feedback) {
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('feedback').innerHTML = feedback.join('<br>');
+            document.getElementById('resultsModal').style.display = 'block';
+        }
+
+        function closeResults() {
+            document.getElementById('resultsModal').style.display = 'none';
+        }
+
+        function resetDetection() {
+            selectedThreats = [];
+            document.querySelectorAll('.threat-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+        }
+    </script>
+</body>
+</html>

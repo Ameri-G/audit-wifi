@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Lab Analyse de Trafic</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(15px);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .traffic-section {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .packet-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr 2fr 1fr 1fr;
+            gap: 15px;
+            padding: 10px;
+            margin: 5px 0;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            align-items: center;
+        }
+
+        .packet-row.suspicious {
+            background: rgba(255,107,107,0.2);
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .packet-header {
+            display: grid;
+            grid-template-columns: 1fr 2fr 2fr 1fr 1fr;
+            gap: 15px;
+            padding: 15px 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .analysis-controls {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .detection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .detection-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .detection-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .detection-item.selected {
+            background: rgba(255,107,107,0.3);
+            border: 2px solid #ff6b6b;
+        }
+
+        .button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .button.primary { background: #4CAF50; color: white; }
+        .button.danger { background: #f44336; color: white; }
+        .button:hover { transform: translateY(-2px); }
+
+        .alert-high { color: #ff6b6b; font-weight: bold; }
+        .alert-medium { color: #FFC107; }
+        .alert-low { color: #4CAF50; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-button" onclick="window.location.href='/labs'">← Retour aux Labs</button>
+            <h1>📊 Lab Analyse de Trafic</h1>
+            <div class="timer">⏱️ <span id="timer">06:00</span></div>
+        </div>
+
+        <div class="traffic-section">
+            <h2>📡 Capture de Trafic Réseau</h2>
+            <p>Analysez le trafic capturé et identifiez les activités suspectes</p>
+            
+            <div class="packet-header">
+                <div>Type</div>
+                <div>Source</div>
+                <div>Destination</div>
+                <div>Port</div>
+                <div>Statut</div>
+            </div>
+            
+            <div class="packet-row">
+                <div>HTTP</div>
+                <div>192.168.1.10</div>
+                <div>93.184.216.34</div>
+                <div>80</div>
+                <div class="alert-low">Normal</div>
+            </div>
+            
+            <div class="packet-row">
+                <div>HTTPS</div>
+                <div>192.168.1.11</div>
+                <div>172.217.16.142</div>
+                <div>443</div>
+                <div class="alert-low">Normal</div>
+            </div>
+            
+            <div class="packet-row suspicious">
+                <div>Deauth</div>
+                <div>AA:BB:CC:DD:EE:99</div>
+                <div>Broadcast</div>
+                <div>-</div>
+                <div class="alert-high">Suspect</div>
+            </div>
+            
+            <div class="packet-row">
+                <div>DNS</div>
+                <div>192.168.1.12</div>
+                <div>8.8.8.8</div>
+                <div>53</div>
+                <div class="alert-low">Normal</div>
+            </div>
+            
+            <div class="packet-row suspicious">
+                <div>TCP</div>
+                <div>192.168.1.50</div>
+                <div>malicious.site.com</div>
+                <div class="alert-high">4444</div>
+                <div class="alert-high">Suspect</div>
+            </div>
+            
+            <div class="packet-row">
+                <div>ICMP</div>
+                <div>192.168.1.1</div>
+                <div>192.168.1.15</div>
+                <div>-</div>
+                <div class="alert-low">Normal</div>
+            </div>
+        </div>
+
+        <div class="analysis-controls">
+            <h3>🔍 Détection d'Anomalies</h3>
+            <p>Sélectionnez les types d'attaques que vous avez identifiés :</p>
+            
+            <div class="detection-grid">
+                <div class="detection-item" onclick="toggleDetection(this, 'deauth')">
+                    <input type="checkbox" value="deauth">
+                    <span>🚨 Attaque de Désauthentification</span>
+                </div>
+                
+                <div class="detection-item" onclick="toggleDetection(this, 'malicious_port')">
+                    <input type="checkbox" value="malicious_port">
+                    <span>🔍 Communication sur port suspect</span>
+                </div>
+                
+                <div class="detection-item" onclick="toggleDetection(this, 'dns_spoofing')">
+                    <input type="checkbox" value="dns_spoofing">
+                    <span>🌐 Empoisonnement DNS</span>
+                </div>
+                
+                <div class="detection-item" onclick="toggleDetection(this, 'mitm')">
+                    <input type="checkbox" value="mitm">
+                    <span>🕳️ Attaque Man-in-the-Middle</span>
+                </div>
+                
+                <div class="detection-item" onclick="toggleDetection(this, 'port_scan')">
+                    <input type="checkbox" value="port_scan">
+                    <span>🔎 Scan de ports</span>
+                </div>
+                
+                <div class="detection-item" onclick="toggleDetection(this, 'data_exfiltration')">
+                    <input type="checkbox" value="data_exfiltration">
+                    <span>📤 Exfiltration de données</span>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="button primary" onclick="submitAnalysis()">✅ Soumettre l'Analyse</button>
+                <button class="button danger" onclick="resetAnalysis()">🔄 Réinitialiser</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultsModal" class="results-modal" style="display:none;">
+        <div class="results-content">
+            <h2>🏆 Résultats de l'Analyse</h2>
+            <div class="score-display" id="finalScore">0</div>
+            <div id="feedback"></div>
+            <button class="button primary" onclick="closeResults()">Continuer</button>
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 360;
+        let selectedDetections = [];
+
+        // Timer
+        const timer = setInterval(() => {
+            timeLeft--;
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                submitAnalysis();
+            }
+        }, 1000);
+
+        function toggleDetection(element, detectionType) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('selected');
+            
+            if (checkbox.checked) {
+                selectedDetections.push(detectionType);
+            } else {
+                selectedDetections = selectedDetections.filter(d => d !== detectionType);
+            }
+        }
+
+        function submitAnalysis() {
+            const correctDetections = ['deauth', 'malicious_port'];
+            let score = 0;
+            let feedback = [];
+
+            // Vérifier les détections correctes
+            const correctFound = selectedDetections.filter(d => correctDetections.includes(d));
+            const incorrectFound = selectedDetections.filter(d => !correctDetections.includes(d));
+
+            // Points pour les bonnes détections
+            score += correctFound.length * 50;
+            
+            // Pénalité pour les fausses détections
+            score -= incorrectFound.length * 10;
+
+            // Feedback
+            if (correctFound.includes('deauth')) {
+                feedback.push('✅ Attaque de désauthentification détectée !');
+            }
+            if (correctFound.includes('malicious_port')) {
+                feedback.push('✅ Communication suspecte sur port 4444 identifiée !');
+            }
+            
+            if (incorrectFound.length > 0) {
+                feedback.push(`❌ ${incorrectFound.length} fausse(s) détection(s)`);
+            }
+
+            if (correctFound.length === correctDetections.length) {
+                score += 30; // Bonus pour tout trouver
+                feedback.push('🎯 Toutes les menaces identifiées !');
+            }
+
+            showResults(Math.max(0, score), feedback);
+        }
+
+        function showResults(score, feedback) {
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('feedback').innerHTML = feedback.join('<br>');
+            document.getElementById('resultsModal').style.display = 'block';
+        }
+
+        function closeResults() {
+            document.getElementById('resultsModal').style.display = 'none';
+        }
+
+        function resetAnalysis() {
+            selectedDetections = [];
+            document.querySelectorAll('.detection-item').forEach(item => {
+                item.classList.remove('selected');
+                item.querySelector('input').checked = false;
+            });
+        }
+    </script>
+</body>
+</html>

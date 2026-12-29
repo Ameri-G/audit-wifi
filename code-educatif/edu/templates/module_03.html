@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ module.title }} - Plateforme Cyber</title>
+    <link rel="stylesheet" href="{{ url_for('edu.static', filename='css/edu.css') }}">
+    <style>
+    .config-grid {
+        display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+        gap: 20px; margin: 28px 0 26px 0;
+    }
+    .config-card {
+        background: #182624f4;
+        border-radius: 13px;
+        border: 2px solid #00ffcc77;
+        box-shadow: 0 3px 16px #00ffb916;
+        padding: 22px 15px 18px 15px;
+        text-align: center; font-size: 1.06em;
+        transition: box-shadow .2s, transform .15s;
+    }
+    .config-card .emoji { font-size:2em; }
+    .config-card.ok { border-color:#0f0; }
+    .config-card.warning { border-color:#ffa500; }
+    .config-card.critical { border-color:#ff4c4c; }
+    .config-card:hover { box-shadow:0 7px 28px #00ffd290; transform:scale(1.04);}
+    .screenshot {
+        background:#101820f6; border-radius:10px;
+        margin: 22px 0; padding: 15px 17px; text-align:center;
+        box-shadow:0 2px 12px #00ffc421; border:1.5px solid #00ffbb80;
+    }
+    .screenshot img { max-width:90%; border-radius:7px; box-shadow:0 2px 10px #00ffd145;}
+    .checklist-block {
+        background: #192926f2;
+        border-left: 6px solid #00ffc6;
+        margin: 30px 0 24px 0; border-radius: 14px;
+        padding: 18px 20px; font-size:1.09em;
+        box-shadow:0 3px 16px #00ffd031;
+    }
+    .checklist-block label { cursor:pointer; }
+    .checklist-block input[type="checkbox"] { accent-color: #00ffbb; }
+    .alert-warning {
+        background: linear-gradient(90deg,#ffae00,#ff4343);
+        color: #222;
+        padding: 13px 18px; border-radius: 12px;
+        font-weight: bold; margin: 20px 0 18px 0;
+        box-shadow: 0 2px 12px #ff444433;
+    }
+    .tips-block {
+        background:#162726ec;
+        border-left:6px solid #0f0;
+        padding:15px 19px; border-radius:12px;
+        margin:30px 0 0 0; box-shadow:0 2px 10px #00ffb840;
+        color:#c6ffe6;
+    }
+    .quiz-form { margin-top: 22px; }
+    </style>
+</head>
+<body>
+    <div class="edu-container">
+        <a class="edu-back" href="{{ url_for('edu.edu_home') }}">← Modules</a>
+        <h2 style="display:flex;align-items:center;gap:14px;">
+            <span>🔧</span> {{ module.title }}
+        </h2>
+
+        <div class="alert-warning">
+            <span>⚠️</span>
+            <b>Une mauvaise configuration, c’est une porte ouverte !</b>  
+            Beaucoup d’intrusions exploitent des erreurs simples dans la configuration du routeur/box. Un geste de prévention = des dizaines d’attaques évitées.
+        </div>
+
+        <h3>🖥️ Paramétrer sa box : les réglages essentiels</h3>
+        <div class="config-grid">
+            <div class="config-card ok">
+                <span class="emoji">🟢</span><br>
+                <b>WPA2/WPA3 activé</b><br>
+                <span style="color:#0f0">Chiffrement fort !</span>
+            </div>
+            <div class="config-card critical">
+                <span class="emoji">🔴</span><br>
+                <b>Mot de passe par défaut</b><br>
+                <span style="color:#ff3535">À changer d’urgence</span>
+            </div>
+            <div class="config-card warning">
+                <span class="emoji">🟡</span><br>
+                <b>WPS activé</b><br>
+                <span style="color:#ffa500">Vulnérable, à désactiver</span>
+            </div>
+            <div class="config-card ok">
+                <span class="emoji">🟢</span><br>
+                <b>MAJ firmware régulière</b><br>
+                <span style="color:#0f0">Failles corrigées</span>
+            </div>
+            <div class="config-card warning">
+                <span class="emoji">🟡</span><br>
+                <b>SSID pas personnalisé</b><br>
+                <span style="color:#ffa500">Attention à l’anonymat</span>
+            </div>
+        </div>
+
+        <div class="screenshot">
+            <b>Exemple d’interface de box :</b><br>
+            <img src="https://user.oc-static.com/upload/2020/08/17/15976734107954_P9P3E5UOE5N4WJH8MM07F4UC0Q.jpg" alt="interface box wifi"/>
+            <div style="font-size:.98em;margin-top:7px;">
+                <i>Pour accéder à la configuration, tape l’adresse de ta box dans ton navigateur (ex : <b>192.168.1.1</b>), puis connecte-toi avec le compte admin.</i>
+            </div>
+        </div>
+
+        <h3>✅ Checklist interactive : Tes réglages sont-ils OK ?</h3>
+        <div class="checklist-block">
+            <form id="checklistForm">
+                <label><input type="checkbox" name="c1"> Chiffrement WPA2 ou WPA3 activé</label><br>
+                <label><input type="checkbox" name="c2"> Mot de passe WiFi long (12+ caractères, unique)</label><br>
+                <label><input type="checkbox" name="c3"> Mot de passe d’administration changé</label><br>
+                <label><input type="checkbox" name="c4"> WPS désactivé</label><br>
+                <label><input type="checkbox" name="c5"> Firmware de la box à jour</label><br>
+                <label><input type="checkbox" name="c6"> SSID personnalisé (éviter "Livebox", "Freebox"…)</label><br>
+                <label><input type="checkbox" name="c7"> Désactivation WiFi invité (si inutilisé)</label><br>
+                <button type="button" onclick="evalChecklist()" style="margin-top:11px;">Évaluer</button>
+            </form>
+            <div id="checklist-result" style="margin-top:13px;font-weight:bold;"></div>
+        </div>
+
+        <div class="tips-block">
+            <b>Conseils supplémentaires :</b>
+            <ul>
+                <li>Active la déconnexion automatique des clients inactifs</li>
+                <li>Désactive le WiFi si tu pars longtemps</li>
+                <li>Consulte le journal de connexions de la box pour détecter des appareils inconnus</li>
+                <li>Si tu veux aller plus loin, mets en place une authentification multi-facteur sur l’admin</li>
+            </ul>
+        </div>
+
+        <div class="modern-infobox" style="margin-top:30px;">
+            <b>Scénario concret :</b><br>
+            <span style="color:#fff9;">Julie a gardé le mot de passe d’usine “admin” pour sa box. Résultat : un hacker a accédé à sa config, a ouvert un réseau WiFi caché pour espionner la famille.<br>
+            <span style="color:#ff4c4c;"><b>Une minute de prévention aurait tout changé.</b></span>
+        </div>
+
+        <div class="links-pratiques">
+            <b>Guides officiels :</b><br>
+            <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/securiser-wifi" target="_blank">Sécuriser sa box et son WiFi (Cybermalveillance.gouv.fr)</a>
+            <a href="https://assistance.orange.fr/livebox/installer-et-utiliser/configurer-votre-wifi-et-vos-equipements/gerer-le-wifi-de-votre-livebox/consulter-la-liste-des-equipements-connectes-a-votre-livebox_150377-364264" target="_blank">Vérifier les appareils connectés (Orange)</a>
+        </div>
+
+        <div class="quiz-form">
+            <h3>Quiz interactif : As-tu tout compris ?</h3>
+            <form id="quiz">
+                <label><b>1. Pourquoi désactiver WPS sur ta box ?</b></label><br>
+                <input type="radio" name="q1" value="A"> A) Parce que ça consomme du WiFi<br>
+                <input type="radio" name="q1" value="B"> B) C’est une faille connue, facilement attaquable<br>
+                <input type="radio" name="q1" value="C"> C) Pour faire joli<br>
+                <input type="radio" name="q1" value="D"> D) Aucun intérêt<br><br>
+
+                <label><b>2. Quel est le risque de garder le mot de passe d’usine (“admin”) ?</b></label><br>
+                <input type="radio" name="q2" value="A"> A) Mot de passe connu de tous, piratage facile<br>
+                <input type="radio" name="q2" value="B"> B) Aucun<br>
+                <input type="radio" name="q2" value="C"> C) Ça bloque Internet<br>
+                <input type="radio" name="q2" value="D"> D) Ça ralentit le WiFi<br><br>
+
+                <label><b>3. Quelle est la meilleure pratique pour le mot de passe WiFi ?</b></label><br>
+                <input type="radio" name="q3" value="A"> A) Utiliser son prénom<br>
+                <input type="radio" name="q3" value="B"> B) “azertyuiop”<br>
+                <input type="radio" name="q3" value="C"> C) Une phrase longue, unique, chiffres/symboles<br>
+                <input type="radio" name="q3" value="D"> D) 12345678<br><br>
+
+                <label><b>4. Où trouver l’adresse pour configurer sa box ?</b></label><br>
+                <input type="radio" name="q4" value="A"> A) 192.168.1.1 dans le navigateur<br>
+                <input type="radio" name="q4" value="B"> B) Google.com<br>
+                <input type="radio" name="q4" value="C"> C) Facebook<br>
+                <input type="radio" name="q4" value="D"> D) Instagram<br><br>
+
+                <button type="button" onclick="checkQuiz()">Valider</button>
+            </form>
+            <div id="quiz-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+    </div>
+    <script>
+    function evalChecklist() {
+        let ok = 0;
+        for(let i=1;i<=7;i++) {
+            if(document.querySelector('input[name="c'+i+'"]').checked) ok++;
+        }
+        let msg = " ";
+        if(ok === 7) msg = "💚 Bravo ! Tu as une config exemplaire, tu peux dormir tranquille 😁";
+        else if(ok >= 5) msg = "🟢 Bien ! Mais il reste quelques réglages à corriger.";
+        else msg = "⚠️ Plusieurs points à corriger, consulte la checklist et sécurise ta box.";
+        document.getElementById("checklist-result").innerHTML = msg;
+    }
+    function checkQuiz() {
+        const answers = {q1:"B", q2:"A", q3:"C", q4:"A"};
+        let score = 0, total = 4;
+        for(let i=1;i<=total;i++){
+            let q = document.querySelector('input[name="q'+i+'"]:checked');
+            if(q && q.value === answers["q"+i]) score++;
+        }
+        let result = `Score : ${score}/${total} `;
+        if(score === total) result += "💯 Parfait ! Tu sais vraiment sécuriser un accès WiFi.";
+        else if(score === total-1) result += "🟢 Très bien, révise juste un point.";
+        else if(score === total-2) result += "🟠 Correct, mais attention à ne pas négliger la sécurité !";
+        else result += "🔴 À revoir : reviens sur la partie checklist et recommandations.";
+        document.getElementById("quiz-result").innerHTML = result;
+    }
+    </script>
+</body>
+</html>

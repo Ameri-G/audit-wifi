@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Labs de Sécurité WiFi</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .framework-back-button {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 16px;
+            backdrop-filter: blur(10px);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .framework-back-button:hover {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .framework-back-button:active {
+            transform: translateY(0px);
+        }
+
+        .header {
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .labs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .lab-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .lab-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,255,255,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Carte spéciale pour les nouveaux labs */
+        .lab-card.featured {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .lab-card.featured:hover {
+            border-color: rgba(255,255,255,0.4);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        .lab-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .lab-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .lab-description {
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .lab-button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .lab-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .lab-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 60px;
+            opacity: 0.8;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            .labs-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .labs-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(6, 1fr);
+                gap: 20px;
+            }
+            
+            .lab-card {
+                min-height: 280px;
+            }
+
+            .framework-back-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Bouton de retour au framework -->
+        <button class="framework-back-button" onclick="window.location.href='/'">
+            <span style="font-size: 1.2em;">🏠</span>
+            Retour au Framework WiFi
+        </button>
+        
+        <div class="header">
+            <h1>🧪 Labs de Sécurité WiFi</h1>
+            <p>Environnements d'apprentissage pratique pour la sécurité sans-fil</p>
+        </div>
+
+        <div class="labs-grid">
+            <!-- Lab 1: Evil Twin Detection -->
+            <div class="lab-card" onclick="openLab('evil-twin')">
+                <div class="lab-icon">🛰️</div>
+                <div class="lab-title">Evil Twin Detection</div>
+                <div class="lab-description">
+                    Apprenez à détecter et identifier les faux points d'accès 
+                    qui imitent des réseaux légitimes pour voler des données.
+                </div>
+                <button class="lab-button">Démarrer le Lab</button>
+            </div>
+
+            <!-- Lab 2: Man-in-the-Middle -->
+            <div class="lab-card" onclick="openLab('mitm')">
+                <div class="lab-icon">🕳️</div>
+                <div class="lab-title">Man-in-the-Middle</div>
+                <div class="lab-description">
+                    Comprenez et détectez les attaques de l'homme du milieu 
+                    dans les communications WiFi.
+                </div>
+                <button class="lab-button">Démarrer le Lab</button>
+            </div>
+
+            <!-- Lab 3: Fake WiFi Creator (NOUVEAU) -->
+            <div class="lab-card featured" onclick="openLab('fake-wifi')">
+                <div class="lab-badge">🆕 NOUVEAU</div>
+                <div class="lab-icon">📡</div>
+                <div class="lab-title">Fake WiFi Creator</div>
+                <div class="lab-description">
+                    Créez des faux points d'accès WiFi pour tester la sécurité 
+                    et comprendre les techniques d'attaque par leurre.
+                </div>
+                <button class="lab-button">Démarrer le Lab</button>
+            </div>
+
+            <!-- Lab 4: Analyse de Trafic -->
+            <div class="lab-card" onclick="openLab('traffic-analysis')">
+                <div class="lab-icon">📊</div>
+                <div class="lab-title">Analyse de Trafic</div>
+                <div class="lab-description">
+                    Analysez le trafic réseau pour détecter des anomalies, 
+                    des attaques et des comportements suspects.
+                </div>
+                <button class="lab-button">Démarrer le Lab</button>
+            </div>
+
+            <!-- Lab 5: Détection d'Intrusion -->
+            <div class="lab-card" onclick="openLab('detection')">
+                <div class="lab-icon">🔍</div>
+                <div class="lab-title">Détection d'Intrusion</div>
+                <div class="lab-description">
+                    Implémentez et testez des systèmes de détection d'intrusion 
+                    pour identifier les tentatives d'accès non autorisées.
+                </div>
+                <button class="lab-button">Démarrer le Lab</button>
+            </div>
+
+            <!-- Lab 6: WiFi Simulation (NOUVEAU) -->
+            <div class="lab-card featured" onclick="openLab('wifi-simulation')">
+                <div class="lab-badge">🆕 NOUVEAU</div>
+                <div class="lab-icon">🎯</div>
+                <div class="lab-title">WiFi Simulation</div>
+                <div class="lab-description">
+                    Simulez des environnements WiFi complexes et testez 
+                    différents scénarios d'attaque en toute sécurité.
+                </div>
+                <button class="lab-button">Démarrer le Lab</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Sélectionnez un lab pour commencer votre formation pratique</p>
+        </div>
+    </div>
+
+    <script>
+        function openLab(labName) {
+            window.location.href = `scenarios/${labName}.html`;
+        }
+    </script>
+</body>
+</html>

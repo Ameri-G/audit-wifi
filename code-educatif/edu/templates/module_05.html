@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ module.title }} - Plateforme Cyber</title>
+    <link rel="stylesheet" href="{{ url_for('edu.static', filename='css/edu.css') }}">
+    <style>
+    .law-grid {
+        display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+        gap: 18px; margin: 28px 0 25px 0;
+    }
+    .law-card {
+        background: #22181cfa;
+        border-radius: 13px;
+        border: 2px solid #ff356d7c;
+        box-shadow: 0 3px 16px #ffb7c416;
+        padding: 20px 14px 16px 14px;
+        text-align: center; font-size: 1.09em;
+        transition: box-shadow .2s, transform .12s;
+        color:#ffedf6;
+    }
+    .law-card .emoji { font-size:2em; }
+    .law-card.legal { border-color:#0f0; color:#bfffdf;}
+    .law-card.illegal { border-color:#ff2a2a; color:#ffd9d9;}
+    .law-card.ethic { border-color:#ffe600; color:#fffce0;}
+    .law-card:hover { box-shadow:0 7px 28px #ffb8d290; transform:scale(1.035);}
+    .alert-law {
+        background: linear-gradient(90deg,#ff7a8a,#fff252 90%);
+        color: #271c00;
+        padding: 13px 18px; border-radius: 12px;
+        font-weight: bold; margin: 22px 0 19px 0;
+        box-shadow: 0 2px 13px #ffba0042;
+    }
+    .cas-block {
+        background: #1d2c28f8;
+        border-left: 6px solid #ffc800;
+        margin: 30px 0 20px 0; border-radius: 14px;
+        padding: 16px 20px; font-size:1.06em;
+        box-shadow:0 3px 16px #ffe63e3b;
+        color:#fffad3;
+    }
+    .ethic-block {
+        background:#2d2638eb;
+        border-left:6px solid #ffe600;
+        padding:14px 19px; border-radius:12px;
+        margin:27px 0 0 0; box-shadow:0 2px 10px #ffe60029;
+        color:#ffeec9;
+    }
+    .quiz-form { margin-top: 23px; }
+    </style>
+</head>
+<body>
+    <div class="edu-container">
+        <a class="edu-back" href="{{ url_for('edu.edu_home') }}">← Modules</a>
+        <h2 style="display:flex;align-items:center;gap:13px;">
+            <span>⚖️</span> {{ module.title }}
+        </h2>
+
+        <div class="alert-law">
+            <span>🚨</span>
+            <b>L’audit WiFi n’est légal…</b>
+            <span style="color:#ff2222">QUE si tu as une autorisation claire !</span><br>
+            Scanner ou attaquer un réseau sans accord, c’est puni par la loi (jusqu’à 5 ans de prison).
+        </div>
+
+        <h3>🔍 Les bases du droit informatique (France/Europe)</h3>
+        <div class="law-grid">
+            <div class="law-card legal">
+                <span class="emoji">🟢</span><br>
+                <b>Légal</b><br>
+                <ul style="text-align:left;font-size:1em;">
+                    <li>Auditer SON PROPRE réseau</li>
+                    <li>Auditer un réseau <b>avec autorisation écrite</b> du propriétaire</li>
+                    <li>Participer à un challenge CTF/cyber avec accord</li>
+                </ul>
+            </div>
+            <div class="law-card illegal">
+                <span class="emoji">🔴</span><br>
+                <b>Illégal</b><br>
+                <ul style="text-align:left;font-size:1em;">
+                    <li>Scanner les voisins sans leur accord</li>
+                    <li>Forcer un WiFi “public” sans autorisation</li>
+                    <li>Capturer le trafic ou casser la clé d’un réseau tiers</li>
+                    <li>Voler ou intercepter des données</li>
+                </ul>
+            </div>
+            <div class="law-card ethic">
+                <span class="emoji">🟡</span><br>
+                <b>Éthique</b><br>
+                <ul style="text-align:left;font-size:1em;">
+                    <li>Prévenir avant de tester</li>
+                    <li>Informer sur les failles découvertes (responsable, sans “ransomware”)</li>
+                    <li>Ne jamais utiliser une faille à des fins personnelles</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cas-block">
+            <b>Cas pratique 1 :</b>  
+            Arthur veut tester la sécurité WiFi du lycée. Il lance un scan… sans rien demander. <span style="color:#ffd600;">Résultat : il risque une exclusion et des poursuites (article 323-1 du Code pénal).</span><br><br>
+            <b>Cas pratique 2 :</b>  
+            Sa copine, Alice, demande au responsable du réseau une autorisation écrite pour faire un audit. Elle note ce qu’elle découvre, ne copie aucune donnée, et prévient le responsable : <span style="color:#0f0;">elle a tout bon</span> !
+        </div>
+
+        <div class="ethic-block">
+            <b>Le “Hacker Ethique”, c’est quoi ?</b>
+            <ul>
+                <li>Respecte la loi (art. 323-1 et suivants du Code pénal, RGPD, etc.)</li>
+                <li>Respecte la vie privée</li>
+                <li>Transmet ses découvertes SANS en abuser</li>
+                <li>Forme et sensibilise (pas de peur, de rançon ou de destruction)</li>
+            </ul>
+            <span style="font-size:.98em;color:#ffe93c;">Un vrai expert sait s’arrêter AVANT la ligne rouge.</span>
+        </div>
+
+        <div class="links-pratiques">
+            <b>Pour approfondir :</b><br>
+            <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006417921/" target="_blank">Article 323-1 Code pénal (Accès frauduleux à un SI)</a>
+            <a href="https://www.cybermalveillance.gouv.fr/" target="_blank">Cybermalveillance.gouv.fr</a>
+            <a href="https://www.cnil.fr/fr/comprendre-vos-droits" target="_blank">CNIL - Respect de la vie privée</a>
+        </div>
+
+        <div class="quiz-form">
+            <h3>Quiz interactif : Droit ou interdit ?</h3>
+            <form id="quiz">
+                <label><b>1. Peux-tu scanner un WiFi public dans la rue sans rien demander ?</b></label><br>
+                <input type="radio" name="q1" value="A"> A) Oui, c’est public<br>
+                <input type="radio" name="q1" value="B"> B) Non, c’est interdit sans autorisation<br><br>
+
+                <label><b>2. Un audit WiFi sur un réseau d’entreprise doit-il être autorisé ?</b></label><br>
+                <input type="radio" name="q2" value="A"> A) Oui, autorisation écrite obligatoire<br>
+                <input type="radio" name="q2" value="B"> B) Non, jamais besoin d’autorisation<br><br>
+
+                <label><b>3. Découvrir une faille : que dois-tu faire ?</b></label><br>
+                <input type="radio" name="q3" value="A"> A) Informer le responsable<br>
+                <input type="radio" name="q3" value="B"> B) La vendre au plus offrant<br>
+                <input type="radio" name="q3" value="C"> C) La garder secrète et s’en servir<br><br>
+
+                <label><b>4. Que risque-t-on en cas de piratage WiFi sans autorisation ?</b></label><br>
+                <input type="radio" name="q4" value="A"> A) Rien<br>
+                <input type="radio" name="q4" value="B"> B) Jusqu’à 5 ans de prison<br>
+                <input type="radio" name="q4" value="C"> C) Un simple avertissement<br><br>
+
+                <button type="button" onclick="checkQuiz()">Valider</button>
+            </form>
+            <div id="quiz-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+    </div>
+    <script>
+    function checkQuiz() {
+        const answers = {q1:"B", q2:"A", q3:"A", q4:"B"};
+        let score = 0, total = 4;
+        for(let i=1;i<=total;i++){
+            let q = document.querySelector('input[name="q'+i+'"]:checked');
+            if(q && q.value === answers["q"+i]) score++;
+        }
+        let result = `Score : ${score}/${total} `;
+        if(score === total) result += "🎉 Parfait : tu as l’éthique d’un pro !";
+        else if(score === total-1) result += "🟢 Bien, mais une erreur reste risquée…";
+        else if(score === total-2) result += "🟠 Attention : la loi ne pardonne pas !";
+        else result += "🔴 Oups : révise le module pour éviter la prison !";
+        document.getElementById("quiz-result").innerHTML = result;
+    }
+    </script>
+</body>
+</html>

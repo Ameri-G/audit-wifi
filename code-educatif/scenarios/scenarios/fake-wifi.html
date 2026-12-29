@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📡 Fake WiFi Creator Lab</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .back-button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .lab-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            color: #FFD700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 14px;
+        }
+
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #FF4757, #FF3838);
+        }
+
+        .output-panel {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 14px;
+            max-height: 300px;
+            overflow-y: auto;
+            border-left: 4px solid #4ECDC4;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .status-inactive { background: #FF4757; }
+        .status-active { background: #2ED573; }
+
+        .warning-box {
+            background: rgba(255, 193, 7, 0.2);
+            border: 2px solid #FFC107;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning-box h3 {
+            color: #FFC107;
+            margin-bottom: 10px;
+        }
+
+        .technique-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .technique-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .technique-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Styles pour la section Formation */
+        .command-step {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            border-left: 4px solid #4ECDC4;
+        }
+
+        .command-step h4 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .command-box {
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #4ECDC4;
+        }
+
+        .command-box code {
+            color: #4ECDC4;
+            font-weight: bold;
+        }
+
+        .command-box pre {
+            color: #E8E8E8;
+            margin: 0;
+            white-space: pre-wrap;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .exercise-container {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .question-box {
+            margin-bottom: 20px;
+        }
+
+        .answer-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .option-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .option-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .option-btn.selected {
+            border-color: #4ECDC4;
+            background: rgba(78, 205, 196, 0.2);
+        }
+
+        .option-btn.correct {
+            border-color: #2ED573;
+            background: rgba(46, 213, 115, 0.3);
+        }
+
+        .option-btn.incorrect {
+            border-color: #FF4757;
+            background: rgba(255, 71, 87, 0.3);
+        }
+
+        .feedback-box {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .feedback-box.correct {
+            background: rgba(46, 213, 115, 0.2);
+            border: 2px solid #2ED573;
+            color: #2ED573;
+        }
+
+        .feedback-box.incorrect {
+            background: rgba(255, 71, 87, 0.2);
+            border: 2px solid #FF4757;
+            color: #FF4757;
+        }
+
+        .exercise-controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            margin: 15px 0 5px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #4ECDC4, #2ED573);
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .score-display {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .lab-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .technique-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-button" onclick="window.location.href='/labs'">← Retour aux Labs</button>
+        
+        <div class="header">
+            <h1>📡 Fake WiFi Creator Lab</h1>
+            <p>Créez et gérez des faux points d'accès WiFi pour des tests de sécurité</p>
+        </div>
+
+        <div class="warning-box">
+            <h3>⚠️ Avertissement Légal</h3>
+            <p>Ce lab est destiné uniquement à des fins éducatives et de test de sécurité sur vos propres réseaux. L'utilisation de ces techniques sur des réseaux tiers sans autorisation est illégale.</p>
+        </div>
+
+        <div class="lab-content">
+            <!-- Panneau de configuration -->
+            <div class="panel">
+                <h2>🔧 Configuration du Faux Point d'Accès</h2>
+                
+                <div class="form-group">
+                    <label>Nom du réseau (SSID)</label>
+                    <input type="text" id="ssid" placeholder="Ex: Free WiFi, McDonald's, etc." value="TEST_LAB_WiFi">
+                </div>
+
+                <div class="form-group">
+                    <label>Type de sécurité</label>
+                    <select id="security">
+                        <option value="open">Ouvert (Sans mot de passe)</option>
+                        <option value="wep">WEP (Obsolète)</option>
+                        <option value="wpa">WPA/WPA2-PSK</option>
+                        <option value="wpa3">WPA3</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Canal WiFi</label>
+                    <select id="channel">
+                        <option value="1">Canal 1 (2.412 GHz)</option>
+                        <option value="6">Canal 6 (2.437 GHz)</option>
+                        <option value="11">Canal 11 (2.462 GHz)</option>
+                        <option value="36">Canal 36 (5.180 GHz)</option>
+                        <option value="40">Canal 40 (5.200 GHz)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Interface réseau</label>
+                    <select id="interface">
+                        <option value="wlan0">wlan0 (Principal)</option>
+                        <option value="wlan1">wlan1 (Secondaire)</option>
+                        <option value="wlan0mon">wlan0mon (Mode Monitor)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Mot de passe (si sécurisé)</label>
+                    <input type="password" id="password" placeholder="Minimum 8 caractères">
+                </div>
+
+                <button class="btn" onclick="createFakeAP()">🚀 Créer le Faux Point d'Accès</button>
+                <button class="btn btn-danger" onclick="stopFakeAP()">🛑 Arrêter le Point d'Accès</button>
+            </div>
+
+            <!-- Panneau de surveillance -->
+            <div class="panel">
+                <h2>📊 Surveillance et Contrôle</h2>
+                
+                <div style="margin-bottom: 20px;">
+                    <h3>État du Point d'Accès</h3>
+                    <div>
+                        <span class="status-indicator status-inactive" id="ap-status"></span>
+                        <span id="ap-status-text">Inactif</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3>Clients connectés : <span id="client-count">0</span></h3>
+                    <div id="client-list" style="margin-top: 10px;">
+                        <em>Aucun client connecté</em>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3>Statistiques</h3>
+                    <div>Trafic entrant : <span id="traffic-in">0 KB</span></div>
+                    <div>Trafic sortant : <span id="traffic-out">0 KB</span></div>
+                    <div>Durée d'activité : <span id="uptime">00:00:00</span></div>
+                </div>
+
+                <button class="btn" onclick="refreshStats()">🔄 Actualiser les statistiques</button>
+                <button class="btn" onclick="exportLogs()">📄 Exporter les logs</button>
+            </div>
+
+            <!-- Panneau des techniques avancées -->
+            <div class="panel full-width">
+                <h2>⚡ Techniques Avancées</h2>
+                <p>Sélectionnez une technique pour en apprendre plus :</p>
+                
+                <div class="technique-list">
+                    <div class="technique-card" onclick="showTechnique('evil-twin')">
+                        <h3>👥 Evil Twin</h3>
+                        <p>Imiter un réseau existant</p>
+                    </div>
+                    
+                    <div class="technique-card" onclick="showTechnique('captive-portal')">
+                        <h3>🌐 Portail Captif</h3>
+                        <p>Redirection vers page de connexion</p>
+                    </div>
+                    
+                    <div class="technique-card" onclick="showTechnique('karma-attack')">
+                        <h3>⚡ Karma Attack</h3>
+                        <p>Répondre à toutes les sondes</p>
+                    </div>
+                    
+                    <div class="technique-card" onclick="showTechnique('dns-spoofing')">
+                        <h3>🎭 DNS Spoofing</h3>
+                        <p>Redirection de domaines</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sortie des commandes -->
+        <div class="panel">
+            <h2>💻 Sortie des commandes</h2>
+            <div class="output-panel" id="command-output">
+                Prêt à créer un faux point d'accès...<br>
+                Utilisez les contrôles ci-dessus pour commencer.
+            </div>
+        </div>
+
+        <!-- Section Formation Ligne de Commande -->
+        <div class="panel full-width" style="margin-top: 30px;">
+            <h2>🎓 Formation Ligne de Commande</h2>
+            <p>Apprenez les vraies commandes Linux pour créer un faux point d'accès WiFi</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                <!-- Étapes expliquées -->
+                <div>
+                    <h3 style="color: #4ECDC4; margin-bottom: 15px;">📝 Étapes détaillées</h3>
+                    
+                    <div class="command-step">
+                        <h4>1. Vérifier les interfaces WiFi</h4>
+                        <div class="command-box">
+                            <code>iwconfig</code>
+                        </div>
+                        <p>Cette commande liste toutes les interfaces réseau sans fil disponibles.</p>
+                    </div>
+
+                    <div class="command-step">
+                        <h4>2. Activer le mode monitor</h4>
+                        <div class="command-box">
+                            <code>sudo airmon-ng start wlan0</code>
+                        </div>
+                        <p>Active le mode monitor sur l'interface wlan0 pour pouvoir créer un point d'accès.</p>
+                    </div>
+
+                    <div class="command-step">
+                        <h4>3. Créer le fichier de configuration</h4>
+                        <div class="command-box">
+                            <code>sudo nano /etc/hostapd/hostapd.conf</code>
+                        </div>
+                        <p>Ouvre l'éditeur pour configurer les paramètres du point d'accès.</p>
+                    </div>
+
+                    <div class="command-step">
+                        <h4>4. Configuration hostapd</h4>
+                        <div class="command-box">
+                            <pre>interface=wlan0mon
+driver=nl80211
+ssid=FakeWiFi_Lab
+hw_mode=g
+channel=6
+wmm_enabled=0
+macaddr_acl=0
+auth_algs=1
+ignore_broadcast_ssid=0
+wpa=2
+wpa_passphrase=TestPassword123
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP
+rsn_pairwise=CCMP</pre>
+                        </div>
+                    </div>
+
+                    <div class="command-step">
+                        <h4>5. Démarrer le point d'accès</h4>
+                        <div class="command-box">
+                            <code>sudo hostapd /etc/hostapd/hostapd.conf</code>
+                        </div>
+                        <p>Lance le faux point d'accès avec la configuration définie.</p>
+                    </div>
+
+                    <div class="command-step">
+                        <h4>6. Configurer le DHCP (optionnel)</h4>
+                        <div class="command-box">
+                            <code>sudo dnsmasq --interface=wlan0mon --dhcp-range=192.168.1.2,192.168.1.30,255.255.255.0,24h</code>
+                        </div>
+                        <p>Fournit automatiquement des adresses IP aux clients connectés.</p>
+                    </div>
+                </div>
+
+                <!-- Exercice interactif -->
+                <div>
+                    <h3 style="color: #FFD700; margin-bottom: 15px;">🏆 Exercice Pratique</h3>
+                    
+                    <div class="exercise-container">
+                        <div class="question-box">
+                            <p><strong>Question <span id="current-question">1</span>/6 :</strong></p>
+                            <p id="question-text">Quelle commande permet de lister les interfaces WiFi disponibles ?</p>
+                            
+                            <div class="answer-options">
+                                <button class="option-btn" onclick="selectAnswer(0)">iwconfig</button>
+                                <button class="option-btn" onclick="selectAnswer(1)">ifconfig</button>
+                                <button class="option-btn" onclick="selectAnswer(2)">ip addr</button>
+                                <button class="option-btn" onclick="selectAnswer(3)">netstat</button>
+                            </div>
+                            
+                            <div id="answer-feedback" class="feedback-box" style="display: none;"></div>
+                            
+                            <div class="exercise-controls">
+                                <button class="btn" onclick="validateAnswer()" id="validate-btn" disabled>Valider</button>
+                                <button class="btn" onclick="nextQuestion()" id="next-btn" style="display: none;">Question Suivante</button>
+                            </div>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 16.6%;"></div>
+                        </div>
+                        <p class="progress-text">Progression : <span id="progress-text">1/6</span></p>
+
+                        <div class="score-display">
+                            <h4>🎯 Score : <span id="score">0</span>/6</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let apActive = false;
+        let startTime = null;
+        let clientData = [];
+
+        // Système d'exercices
+        let currentQuestionIndex = 0;
+        let selectedAnswerIndex = -1;
+        let score = 0;
+
+        const questions = [
+            {
+                question: "Quelle commande permet de lister les interfaces WiFi disponibles ?",
+                options: ["iwconfig", "ifconfig", "ip addr", "netstat"],
+                correct: 0,
+                explanation: "iwconfig affiche spécifiquement les interfaces sans fil et leurs propriétés."
+            },
+            {
+                question: "Quelle commande active le mode monitor sur wlan0 ?",
+                options: ["sudo airmon-ng check wlan0", "sudo airmon-ng start wlan0", "sudo iwconfig wlan0 mode monitor", "sudo ifconfig wlan0 monitor"],
+                correct: 1,
+                explanation: "airmon-ng start active le mode monitor de façon propre et fiable."
+            },
+            {
+                question: "Quel fichier contient la configuration du point d'accès ?",
+                options: ["/etc/hostapd.conf", "/etc/hostapd/hostapd.conf", "/etc/wifi/hostapd.conf", "/var/hostapd.conf"],
+                correct: 1,
+                explanation: "Le fichier de configuration hostapd est généralement dans /etc/hostapd/"
+            },
+            {
+                question: "Quel paramètre dans hostapd.conf définit le nom du réseau ?",
+                options: ["network_name", "ssid", "wifi_name", "ap_name"],
+                correct: 1,
+                explanation: "SSID (Service Set Identifier) est le nom du réseau WiFi visible."
+            },
+            {
+                question: "Quelle commande lance le serveur DHCP pour assigner des IPs ?",
+                options: ["dhcpd", "dnsmasq", "isc-dhcp-server", "hostapd"],
+                correct: 1,
+                explanation: "dnsmasq est simple à utiliser et combine DNS et DHCP pour les petits réseaux."
+            },
+            {
+                question: "Comment arrêter proprement un point d'accès hostapd ?",
+                options: ["killall hostapd", "Ctrl+C dans le terminal", "sudo systemctl stop hostapd", "Toutes les réponses"],
+                correct: 3,
+                explanation: "Toutes ces méthodes peuvent arrêter hostapd, selon le contexte d'utilisation."
+            }
+        ];
+
+        function createFakeAP() {
+            const ssid = document.getElementById('ssid').value;
+            const security = document.getElementById('security').value;
+            const channel = document.getElementById('channel').value;
+            const interface_name = document.getElementById('interface').value;
+            const password = document.getElementById('password').value;
+
+            if (!ssid.trim()) {
+                alert('Veuillez entrer un nom de réseau (SSID)');
+                return;
+            }
+
+            apActive = true;
+            startTime = new Date();
+            
+            updateStatus();
+            
+            const output = document.getElementById('command-output');
+            output.innerHTML = `
+                [${new Date().toLocaleTimeString()}] Configuration du faux point d'accès...<br>
+                [${new Date().toLocaleTimeString()}] SSID: ${ssid}<br>
+                [${new Date().toLocaleTimeString()}] Sécurité: ${security.toUpperCase()}<br>
+                [${new Date().toLocaleTimeString()}] Canal: ${channel}<br>
+                [${new Date().toLocaleTimeString()}] Interface: ${interface_name}<br>
+                [${new Date().toLocaleTimeString()}] Commandes simulées:<br>
+                <span style="color: #4ECDC4;">$ airmon-ng start ${interface_name}</span><br>
+                <span style="color: #4ECDC4;">$ hostapd fake_ap.conf</span><br>
+                <span style="color: #4ECDC4;">$ dnsmasq --interface=${interface_name} --dhcp-range=192.168.1.2,192.168.1.30</span><br>
+                [${new Date().toLocaleTimeString()}] ✅ Point d'accès créé avec succès !<br>
+                [${new Date().toLocaleTimeString()}] En attente de connexions...
+            `;
+
+            // Simuler l'arrivée de clients
+            setTimeout(() => simulateClient('iPhone-de-Jean', '98:01:a7:8e:34:12'), 3000);
+            setTimeout(() => simulateClient('Samsung-Galaxy', 'ac:87:a3:2e:19:85'), 8000);
+        }
+
+        function stopFakeAP() {
+            apActive = false;
+            clientData = [];
+            
+            updateStatus();
+            
+            const output = document.getElementById('command-output');
+            output.innerHTML += `<br>[${new Date().toLocaleTimeString()}] Arrêt du point d'accès...<br>
+                <span style="color: #FF4757;">$ pkill hostapd</span><br>
+                <span style="color: #FF4757;">$ pkill dnsmasq</span><br>
+                [${new Date().toLocaleTimeString()}] ✅ Point d'accès arrêté avec succès !`;
+        }
+
+        function simulateClient(deviceName, macAddress) {
+            if (!apActive) return;
+            
+            clientData.push({
+                name: deviceName,
+                mac: macAddress,
+                connectTime: new Date()
+            });
+            
+            updateClientList();
+            
+            const output = document.getElementById('command-output');
+            output.innerHTML += `<br>[${new Date().toLocaleTimeString()}] 📱 Nouveau client connecté: ${deviceName} (${macAddress})`;
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function updateStatus() {
+            const statusIndicator = document.getElementById('ap-status');
+            const statusText = document.getElementById('ap-status-text');
+            
+            if (apActive) {
+                statusIndicator.className = 'status-indicator status-active';
+                statusText.textContent = 'Actif';
+            } else {
+                statusIndicator.className = 'status-indicator status-inactive';
+                statusText.textContent = 'Inactif';
+            }
+        }
+
+        function updateClientList() {
+            const clientList = document.getElementById('client-list');
+            const clientCount = document.getElementById('client-count');
+            
+            clientCount.textContent = clientData.length;
+            
+            if (clientData.length === 0) {
+                clientList.innerHTML = '<em>Aucun client connecté</em>';
+            } else {
+                clientList.innerHTML = clientData.map(client => 
+                    `<div style="margin: 5px 0; padding: 8px; background: rgba(255,255,255,0.1); border-radius: 5px;">
+                        📱 ${client.name}<br>
+                        <small>MAC: ${client.mac} | Connecté: ${client.connectTime.toLocaleTimeString()}</small>
+                    </div>`
+                ).join('');
+            }
+        }
+
+        function refreshStats() {
+            if (apActive && startTime) {
+                const now = new Date();
+                const uptime = new Date(now - startTime);
+                document.getElementById('uptime').textContent = 
+                    `${String(uptime.getUTCHours()).padStart(2, '0')}:${String(uptime.getUTCMinutes()).padStart(2, '0')}:${String(uptime.getUTCSeconds()).padStart(2, '0')}`;
+                
+                // Simuler du trafic
+                document.getElementById('traffic-in').textContent = `${Math.floor(Math.random() * 1000) + 100} KB`;
+                document.getElementById('traffic-out').textContent = `${Math.floor(Math.random() * 500) + 50} KB`;
+            }
+        }
+
+        function exportLogs() {
+            const logs = document.getElementById('command-output').textContent;
+            const blob = new Blob([logs], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `fake_ap_logs_${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function showTechnique(technique) {
+            const techniques = {
+                'evil-twin': 'Evil Twin : Créer un faux point d\'accès avec le même nom qu\'un réseau légitime pour tromper les utilisateurs.',
+                'captive-portal': 'Portail Captif : Rediriger tous les utilisateurs vers une page de connexion pour récupérer des identifiants.',
+                'karma-attack': 'Karma Attack : Répondre automatiquement à toutes les sondes de réseaux préférés des clients.',
+                'dns-spoofing': 'DNS Spoofing : Rediriger le trafic DNS vers des serveurs malveillants pour l\'interception.'
+            };
+            
+            alert(techniques[technique] || 'Technique non trouvée');
+        }
+
+        function selectAnswer(index) {
+            // Retirer la sélection précédente
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // Sélectionner la nouvelle réponse
+            document.querySelectorAll('.option-btn')[index].classList.add('selected');
+            selectedAnswerIndex = index;
+            
+            // Activer le bouton de validation
+            document.getElementById('validate-btn').disabled = false;
+        }
+
+        function validateAnswer() {
+            const question = questions[currentQuestionIndex];
+            const feedbackBox = document.getElementById('answer-feedback');
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            // Désactiver tous les boutons
+            buttons.forEach(btn => btn.disabled = true);
+            
+            // Marquer la bonne réponse
+            buttons[question.correct].classList.add('correct');
+            
+            if (selectedAnswerIndex === question.correct) {
+                // Réponse correcte
+                score++;
+                feedbackBox.className = 'feedback-box correct';
+                feedbackBox.innerHTML = `✅ Correct ! ${question.explanation}`;
+            } else {
+                // Réponse incorrecte
+                buttons[selectedAnswerIndex].classList.add('incorrect');
+                feedbackBox.className = 'feedback-box incorrect';
+                feedbackBox.innerHTML = `❌ Incorrect. ${question.explanation}`;
+            }
+            
+            feedbackBox.style.display = 'block';
+            document.getElementById('validate-btn').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'inline-block';
+            
+            // Mettre à jour le score
+            document.getElementById('score').textContent = score;
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex >= questions.length) {
+                // Fin de l'exercice
+                showFinalResults();
+                return;
+            }
+            
+            // Charger la question suivante
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+            
+            // Mettre à jour le contenu
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            document.getElementById('question-text').textContent = question.question;
+            
+            // Mettre à jour les options
+            const optionBtns = document.querySelectorAll('.option-btn');
+            optionBtns.forEach((btn, index) => {
+                btn.textContent = question.options[index];
+                btn.className = 'option-btn';
+                btn.disabled = false;
+            });
+            
+            // Reset des contrôles
+            document.getElementById('answer-feedback').style.display = 'none';
+            document.getElementById('validate-btn').style.display = 'inline-block';
+            document.getElementById('validate-btn').disabled = true;
+            document.getElementById('next-btn').style.display = 'none';
+            
+            selectedAnswerIndex = -1;
+            
+            // Mettre à jour la progression
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = `${currentQuestionIndex + 1}/${questions.length}`;
+        }
+
+        function showFinalResults() {
+            const percentage = Math.round((score / questions.length) * 100);
+            let message = '';
+            let emoji = '';
+            
+            if (percentage >= 80) {
+                emoji = '🏆';
+                message = 'Excellent ! Vous maîtrisez les commandes de base.';
+            } else if (percentage >= 60) {
+                emoji = '👍';
+                message = 'Bien joué ! Quelques révisions et ce sera parfait.';
+            } else {
+                emoji = '📚';
+                message = 'Continuez à étudier, vous êtes sur la bonne voie !';
+            }
+            
+            document.querySelector('.question-box').innerHTML = `
+                <div style="text-align: center; padding: 30px;">
+                    <div style="font-size: 4em; margin-bottom: 20px;">${emoji}</div>
+                    <h3>Exercice Terminé !</h3>
+                    <p style="font-size: 1.2em; margin: 20px 0;">Score final : ${score}/${questions.length} (${percentage}%)</p>
+                    <p style="margin-bottom: 30px;">${message}</p>
+                    <button class="btn" onclick="restartExercise()">🔄 Recommencer</button>
+                </div>
+            `;
+        }
+
+        function restartExercise() {
+            currentQuestionIndex = 0;
+            selectedAnswerIndex = -1;
+            score = 0;
+            document.getElementById('score').textContent = '0';
+            loadQuestion();
+        }
+
+        // Actualiser les stats toutes les 5 secondes
+        setInterval(refreshStats, 5000);
+    </script>
+</body>
+</html>

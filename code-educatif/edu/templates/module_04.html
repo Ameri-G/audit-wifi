@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ module.title }} - Plateforme Cyber</title>
+    <link rel="stylesheet" href="{{ url_for('edu.static', filename='css/edu.css') }}">
+    <style>
+    .tools-grid {
+        display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+        gap: 18px; margin: 30px 0 28px 0;
+    }
+    .tool-card {
+        background: #172232f3;
+        border-radius: 13px;
+        border: 2px solid #00ffd170;
+        padding: 22px 15px 17px 15px;
+        text-align: center; font-size: 1.09em;
+        box-shadow: 0 3px 16px #00ffb616;
+        transition: box-shadow .18s, transform .14s;
+        position: relative;
+    }
+    .tool-card .emoji { font-size:2em; }
+    .tool-card:hover { box-shadow:0 7px 28px #00ffd290; transform:scale(1.035);}
+    .terminal-box {
+        background:#13181eec;
+        border-radius:12px; border-left:6px solid #00ffd1;
+        padding:19px 18px; font-family:monospace;
+        color:#0fffc6; margin:30px 0 20px 0;
+        box-shadow:0 2px 12px #00ffd025;
+    }
+    .terminal-title { font-weight:bold; color:#0fffc6;}
+    .terminal-prompt {
+        color: #00ff9e;
+        font-weight: bold;
+    }
+    .terminal-output {
+        color:#fff;
+        background:#0a1a1a; padding:8px 0 0 8px;
+        border-radius:6px; margin-top:4px; min-height:20px;
+    }
+    .tips-block {
+        background:#12281fef;
+        border-left:6px solid #0f0;
+        padding:14px 17px; border-radius:12px;
+        margin:28px 0 0 0; box-shadow:0 2px 10px #00ffc840;
+        color:#bfffe1;
+    }
+    .quiz-form { margin-top: 22px; }
+    </style>
+</head>
+<body>
+    <div class="edu-container">
+        <a class="edu-back" href="{{ url_for('edu.edu_home') }}">← Modules</a>
+        <h2 style="display:flex;align-items:center;gap:13px;">
+            <span>🛠️</span> {{ module.title }}
+        </h2>
+
+        <div class="modern-infobox">
+            <b>L’arsenal de l’auditeur WiFi</b> :  
+            <span style="color:#0fffc6;">Comprendre, tester, auditer : les outils ne servent pas qu’aux hackers !</span>  
+            Ils permettent aussi de détecter les failles et de mieux se défendre.
+        </div>
+
+        <h3>🧰 Les outils stars de l’audit WiFi</h3>
+        <div class="tools-grid">
+            <div class="tool-card">
+                <span class="emoji">🔍</span><br>
+                <b>airodump-ng</b><br>
+                <span style="color:#00ffd1">Scanner & espionner les réseaux</span><br>
+                <span style="font-size:.97em;">
+                    Surveille le trafic WiFi, affiche tous les réseaux et clients, capture les “handshakes”.
+                </span>
+            </div>
+            <div class="tool-card">
+                <span class="emoji">💣</span><br>
+                <b>aireplay-ng</b><br>
+                <span style="color:#ff3535;">Attaques deauth & injection</span><br>
+                <span style="font-size:.97em;">
+                    Déconnecte les clients d’un réseau, force la reconnexion pour capturer le handshake.
+                </span>
+            </div>
+            <div class="tool-card">
+                <span class="emoji">🔑</span><br>
+                <b>aircrack-ng</b><br>
+                <span style="color:#f8ff1a;">Casser les clés WEP/WPA</span><br>
+                <span style="font-size:.97em;">
+                    Teste des milliers de mots de passe pour trouver la clé WiFi à partir d’une capture.
+                </span>
+            </div>
+            <div class="tool-card">
+                <span class="emoji">🦈</span><br>
+                <b>Wireshark</b><br>
+                <span style="color:#00bfff;">Analyse de paquets</span><br>
+                <span style="font-size:.97em;">
+                    Inspecte tous les paquets réseaux : idéal pour repérer les failles ou anomalies.
+                </span>
+            </div>
+            <div class="tool-card">
+                <span class="emoji">🌐</span><br>
+                <b>nmap</b><br>
+                <span style="color:#0fff5a;">Scan de ports & services</span><br>
+                <span style="font-size:.97em;">
+                    Dresse une cartographie des appareils connectés, liste les ports ouverts et services actifs.
+                </span>
+            </div>
+            <div class="tool-card">
+                <span class="emoji">🎯</span><br>
+                <b>wifite</b><br>
+                <span style="color:#fff;">Suite d’attaque tout-en-un</span><br>
+                <span style="font-size:.97em;">
+                    Automatise la plupart des attaques WiFi : scan, capture, brute force, etc.
+                </span>
+            </div>
+        </div>
+
+        <div class="terminal-box">
+            <div class="terminal-title">💻 Exemples de commandes à tester</div>
+            <div><span class="terminal-prompt">$</span> <span style="color:#fff;">airodump-ng wlan0mon</span></div>
+            <div class="terminal-output">Affiche tous les réseaux WiFi à portée, leurs BSSID, canaux, sécurité...</div>
+            <br>
+            <div><span class="terminal-prompt">$</span> <span style="color:#fff;">aireplay-ng --deauth 10 -a [BSSID] wlan0mon</span></div>
+            <div class="terminal-output">Déconnecte tous les clients du réseau ciblé (attaque deauth).</div>
+            <br>
+            <div><span class="terminal-prompt">$</span> <span style="color:#fff;">aircrack-ng -w wordlist.txt -b [BSSID] capture.cap</span></div>
+            <div class="terminal-output">Teste chaque mot de passe du fichier wordlist.txt sur la capture pour tenter de casser la clé WPA/WPA2.</div>
+            <br>
+            <div><span class="terminal-prompt">$</span> <span style="color:#fff;">nmap -sS 192.168.1.0/24</span></div>
+            <div class="terminal-output">Scan tous les appareils du réseau et liste les ports ouverts.</div>
+        </div>
+
+        <div class="tips-block">
+            <b>💡 Conseils pro :</b>
+            <ul>
+                <li>Utilise <b>ifconfig</b> ou <b>ip a</b> pour repérer tes interfaces réseau.</li>
+                <li>Passe ton interface WiFi en mode "monitor" avec <b>airmon-ng start wlan0</b></li>
+                <li>Pour un audit légal : <b>n’attaque jamais un réseau sans autorisation</b> !</li>
+                <li>Wireshark : idéal pour comprendre ce qui se passe “en live” sur le réseau.</li>
+                <li>Nmap : pense à utiliser l’option <b>-A</b> pour la détection de services avancés.</li>
+            </ul>
+        </div>
+
+        <div class="modern-infobox" style="margin-top:32px;">
+            <b>Scénario :</b><br>
+            <span style="color:#fff9;">
+                Tom veut tester la sécurité de son WiFi. Il utilise <b>airodump-ng</b> pour repérer son réseau, puis <b>aireplay-ng</b> pour “deauth” un appareil (le sien) et capturer le handshake.<br>
+                Enfin, il lance <b>aircrack-ng</b> avec un wordlist pour tester la solidité de sa clé. <b>Résultat :</b> clé trouvée en 3 secondes ! Tom change illico son mot de passe pour un bien plus fort.
+            </span>
+        </div>
+
+        <div class="links-pratiques">
+            <b>Tutos & docs :</b><br>
+            <a href="https://www.aircrack-ng.org/doku.php?id=documentation" target="_blank">Documentation aircrack-ng</a>
+            <a href="https://nmap.org/book/man.html" target="_blank">Manuel Nmap</a>
+            <a href="https://www.wireshark.org/docs/" target="_blank">Wireshark Docs</a>
+            <a href="https://kalilinuxkali.github.io/tutorials/wifi-hacking/" target="_blank">WiFi Hacking (Kali Linux)</a>
+        </div>
+
+        <div class="quiz-form">
+            <h3>Quiz interactif : Reconnais-tu les outils ?</h3>
+            <form id="quiz">
+                <label><b>1. Quel outil capte les handshakes WPA pour les cracker ?</b></label><br>
+                <input type="radio" name="q1" value="A"> A) aireplay-ng<br>
+                <input type="radio" name="q1" value="B"> B) airodump-ng<br>
+                <input type="radio" name="q1" value="C"> C) nmap<br>
+                <input type="radio" name="q1" value="D"> D) wireshark<br><br>
+
+                <label><b>2. Quel outil permet d’attaquer les clients pour obtenir le handshake ?</b></label><br>
+                <input type="radio" name="q2" value="A"> A) aireplay-ng<br>
+                <input type="radio" name="q2" value="B"> B) airmon-ng<br>
+                <input type="radio" name="q2" value="C"> C) nmap<br>
+                <input type="radio" name="q2" value="D"> D) wifite<br><br>
+
+                <label><b>3. À quoi sert nmap ?</b></label><br>
+                <input type="radio" name="q3" value="A"> A) Capturer des paquets<br>
+                <input type="radio" name="q3" value="B"> B) Scanner les ports et services du réseau<br>
+                <input type="radio" name="q3" value="C"> C) Changer le mot de passe<br>
+                <input type="radio" name="q3" value="D"> D) Casser une clé WPA<br><br>
+
+                <label><b>4. Quel outil graphique permet d’analyser en détail chaque paquet réseau ?</b></label><br>
+                <input type="radio" name="q4" value="A"> A) aircrack-ng<br>
+                <input type="radio" name="q4" value="B"> B) wireshark<br>
+                <input type="radio" name="q4" value="C"> C) wifite<br>
+                <input type="radio" name="q4" value="D"> D) airmon-ng<br><br>
+
+                <button type="button" onclick="checkQuiz()">Valider</button>
+            </form>
+            <div id="quiz-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+    </div>
+    <script>
+    function checkQuiz() {
+        const answers = {q1:"B", q2:"A", q3:"B", q4:"B"};
+        let score = 0, total = 4;
+        for(let i=1;i<=total;i++){
+            let q = document.querySelector('input[name="q'+i+'"]:checked');
+            if(q && q.value === answers["q"+i]) score++;
+        }
+        let result = `Score : ${score}/${total} `;
+        if(score === total) result += "🚀 Bravo ! Tu connais parfaitement l’arsenal du pentester.";
+        else if(score === total-1) result += "🟢 Super, tu as bien compris les bases !";
+        else if(score === total-2) result += "🟠 Pas mal, mais révise un peu les outils !";
+        else result += "🔴 Oups, revois les outils dans le module !";
+        document.getElementById("quiz-result").innerHTML = result;
+    }
+    </script>
+</body>
+</html>

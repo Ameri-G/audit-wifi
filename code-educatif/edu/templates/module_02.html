@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ module.title }} - Plateforme Cyber</title>
+    <link rel="stylesheet" href="{{ url_for('edu.static', filename='css/edu.css') }}">
+    <style>
+    .attack-grid {
+        display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+        gap: 19px; margin: 30px 0 27px 0;
+    }
+    .attack-card {
+        background: #181b2bde;
+        border-radius: 12px;
+        border: 2.2px solid #fcb501a0;
+        padding: 19px 16px 17px 16px;
+        box-shadow: 0 3px 13px #ffc80122;
+        transition: box-shadow .18s, transform .14s;
+        text-align: center;
+        font-size: 1.06em;
+        position: relative;
+    }
+    .attack-card:hover { box-shadow: 0 7px 28px #ffc80190; transform: scale(1.035);}
+    .attack-card .emoji { font-size:2.0em; display:block;margin-bottom:5px;}
+    .attack-name { font-weight: bold; color: #ffb300; margin-bottom: 8px; }
+    .danger { color: #ff4a2b; font-weight:bold; }
+    .example-box {
+        background: #2a2224ee;
+        border-left: 6px solid #ff6565;
+        padding: 18px 20px;
+        border-radius: 13px;
+        margin: 27px 0 22px 0;
+        color: #ffeaea;
+        box-shadow: 0 3px 14px #ff656528;
+    }
+    .alert-info {
+        background: linear-gradient(90deg, #06d6a0 0%, #118ab2 100%);
+        color: #17313b; font-weight: bold;
+        padding: 12px 16px; border-radius: 12px;
+        margin: 18px 0 18px 0;
+        box-shadow: 0 2px 12px #06d6a050;
+    }
+    .illu-attacks {
+        display: flex; gap:25px; flex-wrap: wrap; margin: 35px 0 25px 0;
+        justify-content: center;
+    }
+    .illu-attacks img {
+        max-height: 130px; border-radius: 8px; box-shadow: 0 2px 8px #00ffc421;
+        margin-bottom: 8px;
+    }
+    .illu-attacks > div { text-align: center; min-width: 140px;}
+    .scenario-block {
+        background: #161e25;
+        border-left: 5px solid #ffb700;
+        margin: 30px 0 26px 0;
+        padding: 21px 20px;
+        border-radius: 15px;
+        font-size: 1.08em;
+        box-shadow: 0 4px 17px #ffd30018;
+        color: #ffeaa7;
+    }
+    .quiz-form { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="edu-container">
+        <a class="edu-back" href="{{ url_for('edu.edu_home') }}">← Modules</a>
+        <h2 style="display:flex;align-items:center;gap:13px;">
+            <span>💥</span> {{ module.title }}
+        </h2>
+
+        <div class="alert-info">
+            <span>👾</span> <b>Pourquoi apprendre les attaques WiFi ?</b>  
+            <br>
+            Pour s’en protéger ! Comprendre les techniques permet de mieux sécuriser son réseau et de repérer les signes d’une attaque.
+        </div>
+
+        <h3>⚔️ Les principales attaques sur les réseaux WiFi</h3>
+        <div class="attack-grid">
+            <div class="attack-card">
+                <span class="emoji">🕵️‍♂️</span>
+                <div class="attack-name">Sniffing (Espionnage du trafic)</div>
+                <div>Un hacker intercepte les paquets WiFi autour de lui, en captant tout ce qui circule (sites visités, messages, identifiants si pas de chiffrement).</div>
+            </div>
+            <div class="attack-card">
+                <span class="emoji">🧑‍💻</span>
+                <div class="attack-name">Brute force / Dictionnaire</div>
+                <div>Essayer des milliers de mots de passe pour "deviner" la clé WiFi (surtout si le mot de passe est faible).</div>
+            </div>
+            <div class="attack-card">
+                <span class="emoji">👿</span>
+                <div class="attack-name">Evil Twin</div>
+                <div>Créer une fausse borne WiFi portant le même nom (SSID) qu’une vraie, pour piéger les victimes et intercepter leurs connexions.</div>
+            </div>
+            <div class="attack-card">
+                <span class="emoji">💣</span>
+                <div class="attack-name">Deauthentication (DoS WiFi)</div>
+                <div>Déconnecter de force tous les appareils d’un réseau (en envoyant plein de paquets de déconnexion).</div>
+            </div>
+            <div class="attack-card">
+                <span class="emoji">🔄</span>
+                <div class="attack-name">Captive Portal malveillant</div>
+                <div>Créer un faux portail de connexion pour piéger les utilisateurs et voler leurs identifiants.</div>
+            </div>
+            <div class="attack-card">
+                <span class="emoji">🧑‍🔬</span>
+                <div class="attack-name">ARP Spoofing / MITM</div>
+                <div>Empoisonner le réseau pour se faire passer pour la box et intercepter tout le trafic entre les appareils et Internet.</div>
+            </div>
+        </div>
+
+        <div class="illu-attacks">
+            <div>
+                <img src="https://img.icons8.com/fluency/344/wi-fi.png" alt="sniffing" />
+                <div style="color:#ffb700;font-weight:bold;">Sniffing</div>
+            </div>
+            <div>
+                <img src="https://img.icons8.com/external-flatart-icons-outline-flatarticons/344/external-wifi-hacking-cryptocurrency-flatart-icons-outline-flatarticons.png" alt="evil twin" />
+                <div style="color:#ff5a5a;font-weight:bold;">Evil Twin</div>
+            </div>
+            <div>
+                <img src="https://img.icons8.com/external-others-pike-picture/344/external-Login-Phishing-hacker-others-pike-picture.png" alt="phishing wifi" />
+                <div style="color:#00bfff;font-weight:bold;">Captive Portal</div>
+            </div>
+        </div>
+
+        <div class="modern-infobox">
+            <b>Exemple réel :</b><br>
+            <span style="color:#ffa;">
+                Dans une gare, tu te connectes à "FREE_WIFI_GARE". Mais ce n’est pas le vrai réseau : un pirate a lancé une fausse borne Evil Twin avec le même nom.<br>
+                Tu es piégé : il peut surveiller tous tes échanges, injecter de fausses pages ou te voler tes identifiants.
+            </span>
+        </div>
+
+        <div class="scenario-block">
+            <b>Mise en situation :</b><br>
+            <span style="color:#fff;">À l’aide de simples outils (ex : airodump-ng, aircrack-ng, wifite), un attaquant peut :</span>
+            <ul>
+                <li>Capter le trafic WiFi à portée</li>
+                <li>Déclencher une attaque deauth pour capturer un “handshake”</li>
+                <li>Faire tourner un dictionnaire pour casser la clé WPA</li>
+                <li>Lancer un faux portail pour “pousser” la victime à donner son mot de passe</li>
+            </ul>
+            <span style="color:#ff4a2b;"><b>Tout cela peut arriver en quelques minutes si ton WiFi n’est pas protégé !</b></span>
+        </div>
+
+        <h3>🛡️ Comment se défendre ?</h3>
+        <ul>
+            <li>Choisir un mot de passe WiFi très robuste (minimum 12 caractères, chiffres, lettres, symboles)</li>
+            <li>Utiliser WPA2 ou WPA3 uniquement</li>
+            <li>Ne jamais se connecter à des réseaux inconnus, même “gratuits”</li>
+            <li>Regarder si le certificat HTTPS s’affiche bien sur les sites sensibles</li>
+            <li>Vérifier la configuration de ta box régulièrement</li>
+        </ul>
+
+        <div class="links-pratiques">
+            <b>Pour s’entraîner / Aller plus loin :</b><br>
+            <a href="https://www.hackers-arise.com/post/2017/09/11/wifi-hacking-sniffing-probe-requests-w-aircrack-ng" target="_blank">Tutoriel : Sniffer le WiFi (EN)</a>
+            <a href="https://www.kali.org/tools/aircrack-ng/" target="_blank">aircrack-ng (Kali Linux)</a>
+            <a href="https://www.youtube.com/watch?v=4NiIYitUoJw" target="_blank">Vidéo : Evil Twin Attack (FR)</a>
+        </div>
+
+        <div class="quiz-form">
+            <h3>Quiz interactif : Es-tu prêt à repérer une attaque ?</h3>
+            <form id="quiz">
+                <label><b>1. Quel est le but d’une attaque Evil Twin ?</b></label><br>
+                <input type="radio" name="q1" value="A"> A) D’augmenter la vitesse du WiFi<br>
+                <input type="radio" name="q1" value="B"> B) De dupliquer le réseau et piéger les utilisateurs<br>
+                <input type="radio" name="q1" value="C"> C) D’empêcher tout accès<br>
+                <input type="radio" name="q1" value="D"> D) De réparer le réseau<br><br>
+
+                <label><b>2. Qu’est-ce qu’une attaque deauth ?</b></label><br>
+                <input type="radio" name="q2" value="A"> A) Intercepter les mots de passe<br>
+                <input type="radio" name="q2" value="B"> B) Déconnecter de force les appareils d’un réseau<br>
+                <input type="radio" name="q2" value="C"> C) Créer un faux portail<br>
+                <input type="radio" name="q2" value="D"> D) Changer le SSID<br><br>
+
+                <label><b>3. Comment un hacker récupère-t-il la clé WPA ?</b></label><br>
+                <input type="radio" name="q3" value="A"> A) En la demandant gentiment<br>
+                <input type="radio" name="q3" value="B"> B) En envoyant un email<br>
+                <input type="radio" name="q3" value="C"> C) En capturant un handshake puis en testant des mots de passe avec un dictionnaire<br>
+                <input type="radio" name="q3" value="D"> D) En redémarrant la box<br><br>
+
+                <label><b>4. Quel réflexe quand tu es sur un WiFi public ?</b></label><br>
+                <input type="radio" name="q4" value="A"> A) Aller sur ses comptes bancaires sans souci<br>
+                <input type="radio" name="q4" value="B"> B) Vérifier les sites HTTPS et éviter les infos sensibles<br>
+                <input type="radio" name="q4" value="C"> C) Partager son mot de passe<br>
+                <input type="radio" name="q4" value="D"> D) Installer WEP<br><br>
+
+                <button type="button" onclick="checkQuiz()">Valider mes réponses</button>
+            </form>
+            <div id="quiz-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+    </div>
+    <script>
+    function checkQuiz() {
+        const answers = {
+            q1: "B",
+            q2: "B",
+            q3: "C",
+            q4: "B"
+        };
+        let score = 0, total = 4;
+        for (let i = 1; i <= total; i++) {
+            let q = document.querySelector('input[name="q'+i+'"]:checked');
+            if (q && q.value === answers["q"+i]) score++;
+        }
+        let result = `Score : ${score}/${total} `;
+        if(score === total) result += "🔥 Impeccable ! Tu as tout compris, tu peux passer à la pratique.";
+        else if(score === total-1) result += "🟢 Très bien, révise juste un détail !";
+        else if(score === total-2) result += "🟠 Bien, mais attention à certaines failles.";
+        else result += "🔴 À revoir : relis les points clés du module.";
+        document.getElementById("quiz-result").innerHTML = result;
+    }
+    </script>
+</body>
+</html>

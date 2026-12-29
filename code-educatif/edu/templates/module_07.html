@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ module.title }} - Plateforme Cyber</title>
+    <link rel="stylesheet" href="{{ url_for('edu.static', filename='css/edu.css') }}">
+    <style>
+    .device-grid {
+        display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+        gap: 19px; margin: 30px 0 27px 0;
+    }
+    .device-card {
+        background: #152933f5;
+        border-radius: 13px;
+        border: 2px solid #19ffa3c5;
+        box-shadow: 0 3px 13px #12ffb377;
+        padding: 19px 16px 17px 16px;
+        transition: box-shadow .18s, transform .14s;
+        text-align: center; font-size: 1.07em; color:#d9ffec;
+    }
+    .device-card .emoji { font-size:2em; }
+    .device-card.rogue { border-color: #ff3535; color:#ffeaea; }
+    .device-card:hover { box-shadow: 0 7px 24px #12ffb390; transform:scale(1.03);}
+    .steps-block, .tips-block {
+        background: #122f26fa;
+        border-left: 6px solid #19ffa3;
+        margin: 28px 0 21px 0; border-radius: 15px;
+        padding: 17px 21px; font-size:1.08em;
+        box-shadow:0 3px 13px #1affbb42;
+        color:#f7fff2;
+    }
+    .alert-devices {
+        background: linear-gradient(90deg,#19ffa3,#ffb900 90%);
+        color: #001c14;
+        padding: 13px 18px; border-radius: 13px;
+        font-weight: bold; margin: 20px 0 20px 0;
+        box-shadow: 0 2px 13px #aaffb115;
+    }
+    .tips-block li { margin-bottom: 4px;}
+    .links-pratiques { margin-top:22px; }
+    .quiz-form { margin-top: 23px; }
+    </style>
+</head>
+<body>
+    <div class="edu-container">
+        <a class="edu-back" href="{{ url_for('edu.edu_home') }}">← Modules</a>
+        <h2 style="display:flex;align-items:center;gap:13px;">
+            <span>📱</span> {{ module.title }}
+        </h2>
+
+        <div class="alert-devices">
+            <span>🔎</span>
+            <b>Sais-tu qui utilise TON réseau WiFi ?</b>
+            Beaucoup d’utilisateurs découvrent des intrus… par hasard !  
+            Savoir lister et surveiller ses appareils, c’est la base pour se défendre.
+        </div>
+
+        <h3>📋 Appareils typiques connectés à un WiFi</h3>
+        <div class="device-grid">
+            <div class="device-card">
+                <span class="emoji">💻</span>
+                <div><b>Ordinateurs</b></div>
+                <div>PC, Mac, portables, souvent reconnus par leur nom ou adresse MAC.</div>
+            </div>
+            <div class="device-card">
+                <span class="emoji">📱</span>
+                <div><b>Smartphones & tablettes</b></div>
+                <div>Android, iPhone, iPad : attention aux appareils inconnus !</div>
+            </div>
+            <div class="device-card">
+                <span class="emoji">📺</span>
+                <div><b>TV connectées & box TV</b></div>
+                <div>Chromecast, Smart TV, Apple TV, etc.</div>
+            </div>
+            <div class="device-card">
+                <span class="emoji">🕹️</span>
+                <div><b>Consoles de jeux</b></div>
+                <div>PlayStation, Xbox, Switch…</div>
+            </div>
+            <div class="device-card">
+                <span class="emoji">🛠️</span>
+                <div><b>Objets connectés (IoT)</b></div>
+                <div>Enceintes, caméras, thermostats, domotique…</div>
+            </div>
+            <div class="device-card rogue">
+                <span class="emoji">❓</span>
+                <div><b>“Intrus” potentiels</b></div>
+                <div>Nom/MAC inconnu, activité suspecte, forte conso de débit…</div>
+            </div>
+        </div>
+
+        <div class="steps-block">
+            <b>📝 Étapes pour lister les appareils connectés :</b>
+            <ol>
+                <li>Connecte-toi à l’interface de ta box (ex : 192.168.1.1)</li>
+                <li>Va dans la section “Réseau local” ou “Appareils connectés”</li>
+                <li>Identifie chaque appareil : nom, adresse MAC, type (PC, smartphone…)</li>
+                <li><b>Repère ceux que tu ne connais pas !</b></li>
+                <li>Pour aller plus loin : utilise un outil comme <b>nmap</b> ou <b>arp-scan</b> pour scanner ton réseau</li>
+            </ol>
+        </div>
+
+        <div class="tips-block">
+            <b>🔒 Bonnes pratiques :</b>
+            <ul>
+                <li>Change ton mot de passe WiFi s’il y a des inconnus</li>
+                <li>Désactive le WiFi invité si inutile</li>
+                <li>Active l’alerte de nouvelle connexion si disponible</li>
+                <li>Pour les box avancées : limite le nombre d’appareils connectés</li>
+                <li>Pense à vérifier régulièrement cette liste !</li>
+            </ul>
+        </div>
+
+        <div class="modern-infobox">
+            <b>Scénario :</b>  
+            <span style="color:#fff9;">
+                Antoine remarque que sa connexion rame…  
+                En se connectant à sa box, il voit 3 appareils inconnus. Après changement de mot de passe, les “intrus” disparaissent du réseau !
+            </span>
+        </div>
+
+        <div class="links-pratiques">
+            <b>Pour approfondir :</b><br>
+            <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/appareils-connectes" target="_blank">Bien gérer ses appareils connectés (fiche officielle)</a>
+            <a href="https://korben.info/detecter-intrus-wifi.html" target="_blank">Détecter un intrus sur son WiFi (Korben)</a>
+            <a href="https://nmap.org/" target="_blank">Découvrir Nmap</a>
+        </div>
+
+        <div class="quiz-form">
+            <h3>Quiz interactif : Es-tu prêt à surveiller ton réseau ?</h3>
+            <form id="quiz">
+                <label><b>1. Où trouver la liste des appareils connectés à ton WiFi ?</b></label><br>
+                <input type="radio" name="q1" value="A"> A) Dans l’interface admin de la box<br>
+                <input type="radio" name="q1" value="B"> B) Sur Instagram<br>
+                <input type="radio" name="q1" value="C"> C) Sur Google<br><br>
+
+                <label><b>2. Que faire si tu repères un “intrus” ?</b></label><br>
+                <input type="radio" name="q2" value="A"> A) Changer le mot de passe WiFi<br>
+                <input type="radio" name="q2" value="B"> B) Rien, c’est normal<br>
+                <input type="radio" name="q2" value="C"> C) Partager la connexion<br><br>
+
+                <label><b>3. Quel outil en ligne de commande pour scanner son réseau ?</b></label><br>
+                <input type="radio" name="q3" value="A"> A) nmap<br>
+                <input type="radio" name="q3" value="B"> B) Excel<br>
+                <input type="radio" name="q3" value="C"> C) Word<br><br>
+
+                <label><b>4. Une adresse MAC, c’est…</b></label><br>
+                <input type="radio" name="q4" value="A"> A) Le nom de l’appareil<br>
+                <input type="radio" name="q4" value="B"> B) Une adresse unique pour chaque appareil réseau<br>
+                <input type="radio" name="q4" value="C"> C) Un mot de passe<br><br>
+
+                <button type="button" onclick="checkQuiz()">Valider</button>
+            </form>
+            <div id="quiz-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+    </div>
+    <script>
+    function checkQuiz() {
+        const answers = {q1:"A", q2:"A", q3:"A", q4:"B"};
+        let score = 0, total = 4;
+        for(let i=1;i<=total;i++){
+            let q = document.querySelector('input[name="q'+i+'"]:checked');
+            if(q && q.value === answers["q"+i]) score++;
+        }
+        let result = `Score : ${score}/${total} `;
+        if(score === total) result += "✅ Parfait ! Aucun intrus ne passera.";
+        else if(score === total-1) result += "🟢 Très bien, continue à surveiller régulièrement.";
+        else if(score === total-2) result += "🟠 Tu connais l’essentiel, mais reste attentif !";
+        else result += "🔴 Attention, apprends à surveiller ton réseau !";
+        document.getElementById("quiz-result").innerHTML = result;
+    }
+    </script>
+</body>
+</html>

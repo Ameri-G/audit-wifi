@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Apprentissage Cybersécurité WiFi</title>
+    <style>
+        html, body { height: 100%; margin:0; padding:0;}
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 40% 15%, #4522a6 0, #2e1559 48%, #13002e 100%);
+            color: #fff;
+            font-family: system-ui, sans-serif;
+            display: flex; flex-direction: column;
+        }
+        .back-to-audit {
+            position: absolute; left: 3vw; top: 30px;
+            text-decoration: none;
+            background: linear-gradient(90deg,#ffdcff 0%,#ff7ef9 100%);
+            color: #3e0048;
+            padding: 12px 32px; border-radius: 999px;
+            font-weight: 600; font-size: 1.12em;
+            box-shadow: 0 2px 12px #ff7ef955;
+            border: none; z-index: 10;
+            letter-spacing: .02em; transition:.15s;
+            font-family: inherit;
+        }
+        .back-to-audit:hover { background:linear-gradient(90deg,#ff7ef9 0%,#ffdcff 100%); transform:scale(1.06);}
+        .edu-title {
+            color: #fff;
+            text-shadow: 0 5px 30px #0ffb  ;
+            font-size: 2.7em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 60px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-family: inherit;
+        }
+        .center-wrap {
+            flex: 1 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(220px, 1fr));
+            gap: 32px;
+            padding: 32px;
+            background:rgba(27,14,54,.67);
+            border-radius: 24px;
+            box-shadow:0 6px 40px #0ff7;
+            max-width: 1150px;
+            margin: 0 auto;
+            font-family: inherit;
+        }
+        .module-card {
+            background: #191032e8;
+            border-radius: 17px;
+            border: 2.3px solid #12ffd9cc;
+            box-shadow: 0 0 22px #15ffe644;
+            padding: 32px 16px 24px 16px;
+            color: #eafffa;
+            font-size: 1.18em;
+            min-width: 200px;
+            text-align: center; text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition:box-shadow .2s, border-color .2s, transform .12s;
+            cursor:pointer;
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            font-family: inherit;
+        }
+        .module-card .emoji { font-size: 2.1em; margin-bottom: 12px; }
+        .module-card:hover {
+            border-color: #ff5efd;
+            box-shadow: 0 0 35px #ff5efd99, 0 0 16px #12ffd944;
+            transform: translateY(-5px) scale(1.035);
+            color:#fff;
+        }
+        .module-card.empty {
+            visibility: hidden !important;
+            box-shadow: none !important;
+            border: none !important;
+            pointer-events: none;
+        }
+        /* Centrage parfait pour la dernière carte si seule sur la ligne */
+        .modules-grid > .module-card:nth-child(10) {
+            grid-column: 2 / span 1;
+        }
+        .quiz-final-btn {
+            margin: 55px auto 30px auto; display: block;
+            background: linear-gradient(90deg,#ffe000 0%,#ff7ef9 90%);
+            color: #2e1559;
+            font-weight: bold;
+            border: none; border-radius: 17px;
+            padding: 21px 50px; font-size: 1.25em;
+            box-shadow: 0 8px 24px #ffe00032,0 1.5px 0 #ff7ef9;
+            cursor: pointer; transition: background .17s, transform .13s;
+            text-align: center; text-decoration: none;
+            font-family: inherit;
+            font-weight:600;
+        }
+        .quiz-final-btn:hover {
+            background: linear-gradient(90deg,#ff7ef9 0%,#ffe000 100%);
+            transform: scale(1.05);
+            color:#13002e;
+        }
+        @media (max-width: 1150px) {
+            .modules-grid { grid-template-columns: repeat(2,1fr); }
+            .modules-grid > .module-card:nth-child(10) { grid-column:auto; }
+        }
+        @media (max-width: 700px) {
+            .modules-grid { grid-template-columns: 1fr; padding:14px;}
+            .module-card { min-width:unset; font-size:1em;}
+            .edu-title { font-size:1.6em; margin-top:30px;}
+            .back-to-audit { left: 1vw; top:16px; padding:10px 18px; font-size:.99em;}
+            .modules-grid > .module-card:nth-child(10) { grid-column:auto; }
+        }
+    </style>
+</head>
+<body>
+    <a class="back-to-audit" href="/">← Revenir à la plateforme d'audit</a>
+    <div class="edu-title">
+        Plateforme d’apprentissage Cybersécurité WiFi
+    </div>
+    <div class="center-wrap">
+        <div class="modules-grid">
+            <a href="{{ url_for('edu.edu_module', modid=1) }}" class="module-card"><span class="emoji">🔑</span>Les bases du WiFi & des mots de passe</a>
+            <a href="{{ url_for('edu.edu_module', modid=2) }}" class="module-card"><span class="emoji">🛡️</span>Chiffrement WiFi & attaques courantes</a>
+            <a href="{{ url_for('edu.edu_module', modid=3) }}" class="module-card"><span class="emoji">🧑‍💻</span>Phishing & attaques sociales WiFi</a>
+            <a href="{{ url_for('edu.edu_module', modid=4) }}" class="module-card"><span class="emoji">⚡</span>Attaques DoS/DDoS & protections</a>
+            <a href="{{ url_for('edu.edu_module', modid=5) }}" class="module-card"><span class="emoji">📡</span>Scanner, cartographier les réseaux</a>
+            <a href="{{ url_for('edu.edu_module', modid=6) }}" class="module-card"><span class="emoji">🛰️</span>Détecter & éviter les Evil Twins</a>
+            <a href="{{ url_for('edu.edu_module', modid=7) }}" class="module-card"><span class="emoji">📱</span>Lister & surveiller les appareils WiFi</a>
+            <a href="{{ url_for('edu.edu_module', modid=8) }}" class="module-card"><span class="emoji">🛡️</span>VPN & anonymat sur WiFi</a>
+            <a href="{{ url_for('edu.edu_module', modid=9) }}" class="module-card"><span class="emoji">🚫</span>Bloquer pubs & trackers réseau</a>
+            <a href="{{ url_for('edu.edu_module', modid=10) }}" class="module-card"><span class="emoji">📡</span>IoT : sécuriser les objets connectés</a>
+            <div class="module-card empty"></div>
+            <div class="module-card empty"></div>
+        </div>
+    </div>
+    <a class="quiz-final-btn" href="{{ url_for('edu.quiz_final') }}">🎯 Quiz final cybersécurité WiFi (20 questions)</a>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ module.title }} - Plateforme Cyber</title>
+    <link rel="stylesheet" href="{{ url_for('edu.static', filename='css/edu.css') }}">
+    <style>
+    .vpn-grid {
+        display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+        gap: 20px; margin: 32px 0 26px 0;
+    }
+    .vpn-card {
+        background: #142139f5;
+        border-radius: 13px;
+        border: 2px solid #00baffcc;
+        box-shadow: 0 3px 14px #00baff40;
+        padding: 21px 16px 17px 16px;
+        text-align: center; font-size: 1.09em; color:#c8ecff;
+        transition: box-shadow .17s, transform .11s;
+    }
+    .vpn-card .emoji { font-size:2em; }
+    .vpn-card.critique { border-color: #ff3535; color:#ffdcdc;}
+    .vpn-card.bonus { border-color: #11ff90; color:#dcfff4;}
+    .vpn-card:hover { box-shadow: 0 7px 28px #11ffd290; transform:scale(1.04);}
+    .alert-vpn {
+        background: linear-gradient(90deg,#00baff,#11ff90 85%);
+        color: #002428;
+        padding: 13px 19px; border-radius: 13px;
+        font-weight: bold; margin: 22px 0 19px 0;
+        box-shadow: 0 2px 14px #11ff902a;
+    }
+    .etapes-block, .tips-block {
+        background: #123a36ef;
+        border-left: 6px solid #00ffcc;
+        margin: 29px 0 20px 0; border-radius: 14px;
+        padding: 16px 22px; font-size:1.08em;
+        box-shadow:0 3px 15px #00ffc859;
+        color:#eafffd;
+    }
+    .tips-block li { margin-bottom: 5px;}
+    .modern-infobox { margin:28px 0 0 0; }
+    .quiz-form { margin-top: 26px; }
+    </style>
+</head>
+<body>
+    <div class="edu-container">
+        <a class="edu-back" href="{{ url_for('edu.edu_home') }}">← Modules</a>
+        <h2 style="display:flex;align-items:center;gap:13px;">
+            <span>🛡️</span> {{ module.title }}
+        </h2>
+
+        <div class="alert-vpn">
+            <span>🌍</span>
+            <b>Un VPN protège ta vie privée sur tous les WiFi…</b>
+            Sans VPN, n’importe qui sur le même réseau (y compris le propriétaire ou un pirate)  
+            peut voir, intercepter ou même modifier ce que tu fais en ligne.
+        </div>
+
+        <h3>🔑 À quoi sert un VPN ?</h3>
+        <div class="vpn-grid">
+            <div class="vpn-card">
+                <span class="emoji">🕵️‍♂️</span>
+                <b>Anonymat</b>
+                <div>Masque ton adresse IP réelle. Les sites et apps voient celle du serveur VPN.</div>
+            </div>
+            <div class="vpn-card critique">
+                <span class="emoji">🔓</span>
+                <b>Protection sur WiFi publics</b>
+                <div>Empêche un hacker sur le même réseau de lire/intercepter ton trafic (ex : hôtels, cafés, gares...)</div>
+            </div>
+            <div class="vpn-card bonus">
+                <span class="emoji">🌍</span>
+                <b>Contourner les blocages</b>
+                <div>Permet d’accéder à des sites ou services bloqués dans certains pays (ou par ton école !)</div>
+            </div>
+            <div class="vpn-card">
+                <span class="emoji">🔐</span>
+                <b>Chiffrement</b>
+                <div>Tout ton trafic Internet est chiffré, même sur un réseau WiFi non sécurisé.</div>
+            </div>
+        </div>
+
+        <div class="etapes-block">
+            <b>🛠️ Comment utiliser un VPN ? (en 4 étapes)</b>
+            <ol>
+                <li><b>Choisis</b> un VPN fiable (NordVPN, ProtonVPN, Mullvad, etc. — évite les VPN 100% gratuits…)</li>
+                <li><b>Installe</b> l’appli sur ton PC, smartphone, tablette, ou configure-le sur ta box/routeur</li>
+                <li><b>Lance</b> la connexion VPN <span style="color:#00ffcc;">avant</span> de te connecter à un WiFi public</li>
+                <li><b>Vérifie</b> que ton IP est bien masquée (ex : [monip.org](https://www.monip.org/))</li>
+            </ol>
+        </div>
+
+        <div class="tips-block">
+            <b>🔒 Bonnes pratiques pour l’anonymat WiFi :</b>
+            <ul>
+                <li>N’utilise jamais le WiFi public sans VPN pour consulter mails, réseaux sociaux, infos bancaires</li>
+                <li>Ne fais pas confiance aux VPN inconnus ou “miracles” (risque de fuite !)</li>
+                <li>Active le kill-switch du VPN : il coupe Internet si la connexion VPN saute</li>
+                <li>Désactive le partage de fichiers/airdrop sur réseaux publics</li>
+                <li>Privilégie les sites en HTTPS <b>même avec VPN</b></li>
+            </ul>
+        </div>
+
+        <div class="modern-infobox">
+            <b>Scénario :</b>
+            <span style="color:#fff9;">
+                Emma travaille dans un café, connectée au WiFi public.  
+                Elle utilise son VPN : personne ne peut voir ses mails, ses sites visités, ni voler ses identifiants.  
+                Son voisin de table, qui n’a pas de VPN, se fait intercepter ses données par un pirate amateur assis à côté…
+            </span>
+        </div>
+
+        <div class="links-pratiques">
+            <b>Pour aller plus loin :</b><br>
+            <a href="https://protonvpn.com/fr/support/why-use-vpn/" target="_blank">Pourquoi utiliser un VPN (ProtonVPN)</a>
+            <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/vpn-protection-donnees-personnelles" target="_blank">VPN & données personnelles (Cybermalveillance.gouv.fr)</a>
+            <a href="https://www.cnil.fr/fr/comment-bien-choisir-son-vpn" target="_blank">Bien choisir son VPN (CNIL)</a>
+        </div>
+
+        <div class="quiz-form">
+            <h3>Quiz interactif : Es-tu vraiment anonyme ?</h3>
+            <form id="quiz">
+                <label><b>1. À quoi sert le VPN sur un WiFi public ?</b></label><br>
+                <input type="radio" name="q1" value="A"> A) Augmenter le débit<br>
+                <input type="radio" name="q1" value="B"> B) Chiffrer et masquer le trafic<br>
+                <input type="radio" name="q1" value="C"> C) Trouver des mots de passe<br><br>
+
+                <label><b>2. Quand faut-il activer le VPN ?</b></label><br>
+                <input type="radio" name="q2" value="A"> A) Après avoir entré ses identifiants<br>
+                <input type="radio" name="q2" value="B"> B) Avant de se connecter à un WiFi public<br>
+                <input type="radio" name="q2" value="C"> C) Seulement à la maison<br><br>
+
+                <label><b>3. Faut-il faire confiance à tous les VPN ?</b></label><br>
+                <input type="radio" name="q3" value="A"> A) Oui, ce sont des pros<br>
+                <input type="radio" name="q3" value="B"> B) Non, certains peuvent revendre tes données<br>
+                <input type="radio" name="q3" value="C"> C) Uniquement ceux gratuits<br><br>
+
+                <label><b>4. Que permet un VPN Kill-switch ?</b></label><br>
+                <input type="radio" name="q4" value="A"> A) Il coupe Internet si le VPN saute<br>
+                <input type="radio" name="q4" value="B"> B) Il partage ton WiFi<br>
+                <input type="radio" name="q4" value="C"> C) Il hacke le réseau<br><br>
+
+                <button type="button" onclick="checkQuiz()">Valider</button>
+            </form>
+            <div id="quiz-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+    </div>
+    <script>
+    function checkQuiz() {
+        const answers = {q1:"B", q2:"B", q3:"B", q4:"A"};
+        let score = 0, total = 4;
+        for(let i=1;i<=total;i++){
+            let q = document.querySelector('input[name="q'+i+'"]:checked');
+            if(q && q.value === answers["q"+i]) score++;
+        }
+        let result = `Score : ${score}/${total} `;
+        if(score === total) result += "🟢 Parfait : tu maîtrises l’anonymat WiFi !";
+        else if(score === total-1) result += "🟢 Très bien, quelques précisions à revoir.";
+        else if(score === total-2) result += "🟠 Tu as compris l’essentiel, mais attention aux détails.";
+        else result += "🔴 Danger : révise bien l’intérêt du VPN !";
+        document.getElementById("quiz-result").innerHTML = result;
+    }
+    </script>
+</body>
+</html>

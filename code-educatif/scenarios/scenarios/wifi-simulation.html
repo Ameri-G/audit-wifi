@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 WiFi Simulation Lab</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .back-button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .simulation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            color: #FFD700;
+        }
+
+        .scenario-card {
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .scenario-card:hover {
+            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .scenario-card.active {
+            border-color: #4ECDC4;
+            background: rgba(78, 205, 196, 0.2);
+        }
+
+        .scenario-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .scenario-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .scenario-description {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .control-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .control-group input, .control-group select {
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 14px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-success { background: linear-gradient(45deg, #2ED573, #17A2B8); }
+        .btn-danger { background: linear-gradient(45deg, #FF4757, #FF3838); }
+        .btn-warning { background: linear-gradient(45deg, #FFA726, #FF7043); }
+
+        .network-map {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .device {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .device:hover {
+            transform: scale(1.1);
+            border-color: #4ECDC4;
+        }
+
+        .device.router { background: linear-gradient(45deg, #4ECDC4, #44A08D); top: 20px; left: 50%; }
+        .device.laptop { background: linear-gradient(45deg, #667eea, #764ba2); top: 150px; left: 20%; }
+        .device.phone { background: linear-gradient(45deg, #FF6B6B, #FF8E53); top: 150px; right: 20%; }
+        .device.attacker { background: linear-gradient(45deg, #FF4757, #C44569); bottom: 50px; left: 50%; }
+
+        .connection-line {
+            position: absolute;
+            height: 2px;
+            background: rgba(255,255,255,0.3);
+            transform-origin: left center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #4ECDC4;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .log-panel {
+            background: rgba(0,0,0,0.4);
+            border-radius: 15px;
+            padding: 20px;
+            font-family: monospace;
+            font-size: 13px;
+            height: 200px;
+            overflow-y: auto;
+            border-left: 4px solid #4ECDC4;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 1024px) {
+            .simulation-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .simulation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-button" onclick="window.location.href='/labs'">← Retour aux Labs</button>
+
+        
+        <div class="header">
+            <h1>🎯 WiFi Simulation Lab</h1>
+            <p>Simulateur d'environnements WiFi et de scénarios d'attaque</p>
+        </div>
+
+        <div class="simulation-grid">
+            <!-- Panneau des scénarios -->
+            <div class="panel">
+                <h2>📋 Scénarios de Simulation</h2>
+                
+                <div class="scenario-card" onclick="selectScenario('basic-ap')">
+                    <div class="scenario-icon">🏠</div>
+                    <div class="scenario-title">Réseau Domestique</div>
+                    <div class="scenario-description">Simulation d'un réseau WiFi domestique standard</div>
+                </div>
+
+                <div class="scenario-card" onclick="selectScenario('enterprise')">
+                    <div class="scenario-icon">🏢</div>
+                    <div class="scenario-title">Réseau Entreprise</div>
+                    <div class="scenario-description">Environnement d'entreprise avec sécurité WPA2/WPA3</div>
+                </div>
+
+                <div class="scenario-card" onclick="selectScenario('public-wifi')">
+                    <div class="scenario-icon">☕</div>
+                    <div class="scenario-title">WiFi Public</div>
+                    <div class="scenario-description">Café, hôtel ou aéroport avec portail captif</div>
+                </div>
+
+                <div class="scenario-card" onclick="selectScenario('mesh-network')">
+                    <div class="scenario-icon">🕸️</div>
+                    <div class="scenario-title">Réseau Maillé</div>
+                    <div class="scenario-description">Réseau mesh avec multiple points d'accès</div>
+                </div>
+
+                <div class="scenario-card" onclick="selectScenario('attack-scenario')">
+                    <div class="scenario-icon">⚔️</div>
+                    <div class="scenario-title">Scénario d'Attaque</div>
+                    <div class="scenario-description">Evil Twin, MITM et autres attaques</div>
+                </div>
+            </div>
+
+            <!-- Panneau de contrôle -->
+            <div class="panel">
+                <h2>🎛️ Contrôles de Simulation</h2>
+                
+                <div class="control-panel">
+                    <div class="control-group">
+                        <label>Nombre d'appareils</label>
+                        <input type="range" id="device-count" min="1" max="20" value="5">
+                        <span id="device-count-value">5</span>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Intensité du signal</label>
+                        <select id="signal-strength">
+                            <option value="weak">Faible (-80 dBm)</option>
+                            <option value="medium" selected>Moyen (-60 dBm)</option>
+                            <option value="strong">Fort (-40 dBm)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Trafic réseau</label>
+                        <select id="traffic-level">
+                            <option value="light">Léger (1-10 Mbps)</option>
+                            <option value="moderate" selected>Modéré (10-50 Mbps)</option>
+                            <option value="heavy">Lourd (50+ Mbps)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Interférences</label>
+                        <select id="interference">
+                            <option value="none">Aucune</option>
+                            <option value="bluetooth">Bluetooth</option>
+                            <option value="microwave">Micro-ondes</option>
+                            <option value="other-wifi">Autres WiFi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-success" onclick="startSimulation()">▶️ Démarrer</button>
+                    <button class="btn btn-warning" onclick="pauseSimulation()">⏸️ Pause</button>
+                    <button class="btn btn-danger" onclick="stopSimulation()">⏹️ Arrêter</button>
+                    <button class="btn" onclick="resetSimulation()">🔄 Reset</button>
+                </div>
+            </div>
+
+            <!-- Carte du réseau -->
+            <div class="panel">
+                <h2>🗺️ Carte du Réseau</h2>
+                
+                <div class="network-map" id="network-map">
+                    <div class="device router" title="Routeur Principal">🖥️</div>
+                    <div class="device laptop" title="Ordinateur Portable">💻</div>
+                    <div class="device phone" title="Smartphone">📱</div>
+                    <div class="device attacker" title="Attaquant" style="display: none;">💀</div>
+                </div>
+            </div>
+
+            <!-- Statistiques en temps réel -->
+            <div class="panel">
+                <h2>📊 Statistiques Temps Réel</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="connected-devices">0</div>
+                        <div class="stat-label">Appareils Connectés</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="data-transfer">0 MB</div>
+                        <div class="stat-label">Données Transférées</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="signal-quality">85%</div>
+                        <div class="stat-label">Qualité Signal</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="attack-attempts">0</div>
+                        <div class="stat-label">Tentatives d'Attaque</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panneau d'attaques -->
+            <div class="panel">
+                <h2>⚔️ Simulation d'Attaques</h2>
+                
+                <div style="margin-bottom: 15px;">
+                    <button class="btn" onclick="simulateAttack('deauth')">📡 Déauthentification</button>
+                    <button class="btn" onclick="simulateAttack('evil-twin')">👥 Evil Twin</button>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <button class="btn" onclick="simulateAttack('mitm')">🕳️ Man-in-the-Middle</button>
+                    <button class="btn" onclick="simulateAttack('dos')">💥 Attaque DoS</button>
+                </div>
+                
+                <div>
+                    <button class="btn" onclick="simulateAttack('wps-bruteforce')">🔐 WPS Brute Force</button>
+                    <button class="btn" onclick="simulateAttack('packet-injection')">💉 Injection Paquets</button>
+                </div>
+            </div>
+
+            <!-- Logs en temps réel -->
+            <div class="panel full-width">
+                <h2>📝 Logs de Simulation</h2>
+                <div class="log-panel" id="simulation-logs">
+                    [00:00:00] Simulateur WiFi initialisé<br>
+                    [00:00:00] En attente de démarrage de simulation...<br>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let simulationActive = false;
+        let selectedScenario = null;
+        let simulationStartTime = null;
+        let logCounter = 0;
+
+        // Initialisation des contrôles
+        document.getElementById('device-count').addEventListener('input', function() {
+            document.getElementById('device-count-value').textContent = this.value;
+        });
+
+        function selectScenario(scenarioId) {
+            // Retirer la sélection précédente
+            document.querySelectorAll('.scenario-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Sélectionner le nouveau scénario
+            event.target.closest('.scenario-card').classList.add('active');
+            selectedScenario = scenarioId;
+            
+            addLog(`Scénario sélectionné: ${getScenarioName(scenarioId)}`);
+            updateNetworkMap(scenarioId);
+        }
+
+        function getScenarioName(scenarioId) {
+            const scenarios = {
+                'basic-ap': 'Réseau Domestique',
+                'enterprise': 'Réseau Entreprise',
+                'public-wifi': 'WiFi Public',
+                'mesh-network': 'Réseau Maillé',
+                'attack-scenario': 'Scénario d\'Attaque'
+            };
+            return scenarios[scenarioId] || 'Inconnu';
+        }
+
+        function updateNetworkMap(scenarioId) {
+            const map = document.getElementById('network-map');
+            const attacker = map.querySelector('.attacker');
+            
+            if (scenarioId === 'attack-scenario') {
+                attacker.style.display = 'flex';
+                addLog('⚠️ Appareil attaquant ajouté à la simulation');
+            } else {
+                attacker.style.display = 'none';
+            }
+        }
+
+        function startSimulation() {
+            if (!selectedScenario) {
+                alert('Veuillez sélectionner un scénario avant de démarrer');
+                return;
+            }
+
+            simulationActive = true;
+            simulationStartTime = new Date();
+            
+            addLog('🚀 Démarrage de la simulation...');
+            addLog(`📡 Configuration: ${getScenarioName(selectedScenario)}`);
+            addLog(`👥 Nombre d'appareils: ${document.getElementById('device-count').value}`);
+            addLog(`📶 Force du signal: ${document.getElementById('signal-strength').value}`);
+            
+            // Démarrer les mises à jour périodiques
+            startPeriodicUpdates();
+            
+            // Simuler la connexion des appareils
+            setTimeout(() => connectDevices(), 1000);
+        }
+
+        function pauseSimulation() {
+            simulationActive = !simulationActive;
+            addLog(simulationActive ? '▶️ Simulation reprise' : '⏸️ Simulation en pause');
+        }
+
+        function stopSimulation() {
+            simulationActive = false;
+            addLog('⏹️ Simulation arrêtée');
+            
+            // Reset des statistiques
+            document.getElementById('connected-devices').textContent = '0';
+            document.getElementById('data-transfer').textContent = '0 MB';
+            document.getElementById('attack-attempts').textContent = '0';
+        }
+
+        function resetSimulation() {
+            simulationActive = false;
+            selectedScenario = null;
+            
+            // Reset de l'interface
+            document.querySelectorAll('.scenario-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Reset des statistiques
+            document.getElementById('connected-devices').textContent = '0';
+            document.getElementById('data-transfer').textContent = '0 MB';
+            document.getElementById('signal-quality').textContent = '85%';
+            document.getElementById('attack-attempts').textContent = '0';
+            
+            // Vider les logs
+            document.getElementById('simulation-logs').innerHTML = 
+                '[00:00:00] Simulateur WiFi réinitialisé<br>[00:00:00] En attente de démarrage de simulation...<br>';
+            
+            logCounter = 0;
+            addLog('🔄 Simulation réinitialisée');
+        }
+
+        function connectDevices() {
+            if (!simulationActive) return;
+            
+            const deviceCount = parseInt(document.getElementById('device-count').value);
+            document.getElementById('connected-devices').textContent = deviceCount;
+            
+            for (let i = 1; i <= deviceCount; i++) {
+                setTimeout(() => {
+                    if (simulationActive) {
+                        const devices = ['iPhone', 'Samsung Galaxy', 'iPad', 'MacBook', 'Laptop Windows', 'Smart TV'];
+                        const device = devices[Math.floor(Math.random() * devices.length)];
+                        addLog(`📱 ${device}-${i} connecté`);
+                    }
+                }, i * 500);
+            }
+        }
+
+        function simulateAttack(attackType) {
+            if (!simulationActive) {
+                alert('Démarrez d\'abord une simulation');
+                return;
+            }
+
+            const attacks = {
+                'deauth': '📡 Attaque de déauthentification détectée',
+                'evil-twin': '👥 Tentative Evil Twin en cours',
+                'mitm': '🕳️ Attaque Man-in-the-Middle active',
+                'dos': '💥 Attaque DoS détectée - Réseau surchargé',
+                'wps-bruteforce': '🔐 Tentative de force brute WPS',
+                'packet-injection': '💉 Injection de paquets malveillants'
+            };
+
+            addLog(`⚠️ ${attacks[attackType]}`);
+            
+            // Incrémenter le compteur d'attaques
+            const currentAttacks = parseInt(document.getElementById('attack-attempts').textContent);
+            document.getElementById('attack-attempts').textContent = currentAttacks + 1;
+            
+            // Simuler l'impact sur la qualité du signal
+            setTimeout(() => {
+                const quality = Math.floor(Math.random() * 40) + 30; // 30-70%
+                document.getElementById('signal-quality').textContent = quality + '%';
+                addLog(`📶 Qualité du signal dégradée: ${quality}%`);
+            }, 2000);
+        }
+
+        function startPeriodicUpdates() {
+            if (!simulationActive) return;
+            
+            setInterval(() => {
+                if (simulationActive) {
+                    // Mise à jour du transfert de données
+                    const currentData = parseFloat(document.getElementById('data-transfer').textContent);
+                    const newData = currentData + (Math.random() * 5);
+                    document.getElementById('data-transfer').textContent = newData.toFixed(1) + ' MB';
+                    
+                    // Log périodique
+                    if (Math.random() < 0.3) {
+                        const events = [
+                            '📊 Trafic réseau normal',
+                            '🔄 Mise à jour automatique des appareils',
+                            '📈 Pic de trafic détecté',
+                            '🔍 Scan de sécurité automatique'
+                        ];
+                        addLog(events[Math.floor(Math.random() * events.length)]);
+                    }
+                }
+            }, 3000);
+        }
+
+        function addLog(message) {
+            const logs = document.getElementById('simulation-logs');
+            const time = new Date().toLocaleTimeString();
+            logs.innerHTML += `[${time}] ${message}<br>`;
+            logs.scrollTop = logs.scrollHeight;
+            logCounter++;
+            
+            // Limiter le nombre de logs
+            if (logCounter > 50) {
+                const lines = logs.innerHTML.split('<br>');
+                logs.innerHTML = lines.slice(-40).join('<br>');
+                logCounter = 40;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛰️ Lab Evil Twin Detection</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(15px);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .timer {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .scenario-section {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .networks-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .networks-table th,
+        .networks-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .networks-table th {
+            background: rgba(255,255,255,0.2);
+            font-weight: bold;
+        }
+
+        .network-row {
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .network-row:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .network-row.selected {
+            background: rgba(255,107,107,0.3);
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .signal-strong { color: #ff6b6b; font-weight: bold; }
+        .security-open { color: #ff6b6b; font-weight: bold; }
+        .vendor-unknown { color: #ff6b6b; font-weight: bold; }
+
+        .analysis-form {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .form-group {
+            margin: 20px 0;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+        }
+
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+        }
+
+        .button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .button.primary { background: #4CAF50; color: white; }
+        .button.secondary { background: #2196F3; color: white; }
+        .button:hover { transform: translateY(-2px); }
+
+        .results-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+
+        .results-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .score-display {
+            font-size: 3em;
+            font-weight: bold;
+            color: #FFD700;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-button" onclick="window.location.href='/labs'">← Retour aux Labs</button>
+            <h1>🛰️ Lab Evil Twin Detection</h1>
+            <div class="timer">⏱️ <span id="timer">05:00</span></div>
+        </div>
+
+        <div class="scenario-section">
+            <h2>📍 Scénario : Café WiFi Suspect</h2>
+            <p>Vous êtes dans un café et détectez plusieurs réseaux WiFi. Identifiez l'Evil Twin parmi eux.</p>
+            
+            <h3>📡 Réseaux Détectés</h3>
+            <table class="networks-table">
+                <thead>
+                    <tr>
+                        <th>SSID</th>
+                        <th>BSSID</th>
+                        <th>Sécurité</th>
+                        <th>Signal</th>
+                        <th>Canal</th>
+                        <th>Fabricant</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="network-row" onclick="selectNetwork(1)">
+                        <td>CoffeeShop_WiFi</td>
+                        <td>AA:BB:CC:DD:EE:01</td>
+                        <td>WPA2</td>
+                        <td>-45 dBm</td>
+                        <td>6</td>
+                        <td>Cisco</td>
+                    </tr>
+                    <tr class="network-row" onclick="selectNetwork(2)">
+                        <td>CoffeeShop_WiFi</td>
+                        <td class="vendor-unknown">FF:EE:DD:CC:BB:99</td>
+                        <td class="security-open">OPEN</td>
+                        <td class="signal-strong">-25 dBm</td>
+                        <td>6</td>
+                        <td class="vendor-unknown">Unknown</td>
+                    </tr>
+                    <tr class="network-row" onclick="selectNetwork(3)">
+                        <td>Neighbor_WiFi</td>
+                        <td>11:22:33:44:55:66</td>
+                        <td>WPA2</td>
+                        <td>-70 dBm</td>
+                        <td>11</td>
+                        <td>Netgear</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="analysis-form">
+            <h3>🕵️ Votre Analyse</h3>
+            
+            <div class="form-group">
+                <label>Evil Twin Identifié :</label>
+                <select id="evilTwinSelect">
+                    <option value="">-- Sélectionner --</option>
+                    <option value="1">CoffeeShop_WiFi (AA:BB:CC:DD:EE:01)</option>
+                    <option value="2">CoffeeShop_WiFi (FF:EE:DD:CC:BB:99)</option>
+                    <option value="3">Neighbor_WiFi (11:22:33:44:55:66)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Indicateurs de Suspicion :</label>
+                <div class="indicators-grid">
+                    <div class="indicator">
+                        <input type="checkbox" value="signal_strong">
+                        <span>📶 Signal anormalement fort</span>
+                    </div>
+                    <div class="indicator">
+                        <input type="checkbox" value="security_open">
+                        <span>🔓 Sécurité dégradée</span>
+                    </div>
+                    <div class="indicator">
+                        <input type="checkbox" value="vendor_unknown">
+                        <span>🏭 Fabricant inconnu</span>
+                    </div>
+                    <div class="indicator">
+                        <input type="checkbox" value="ssid_duplicate">
+                        <span>📝 SSID dupliqué</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Explication :</label>
+                <textarea id="explanation" rows="4" placeholder="Expliquez pourquoi ce réseau est suspect..."></textarea>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="button primary" onclick="submitAnalysis()">✅ Soumettre l'Analyse</button>
+                <button class="button secondary" onclick="resetForm()">🔄 Réinitialiser</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultsModal" class="results-modal">
+        <div class="results-content">
+            <h2>🏆 Résultats</h2>
+            <div class="score-display" id="finalScore">0</div>
+            <div id="feedback"></div>
+            <button class="button primary" onclick="closeResults()">Continuer</button>
+        </div>
+    </div>
+
+    <script>
+        let selectedNetworkId = null;
+        let timeLeft = 300;
+
+        // Timer
+        const timer = setInterval(() => {
+            timeLeft--;
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                submitAnalysis();
+            }
+        }, 1000);
+
+        function selectNetwork(networkId) {
+            // Désélectionner tous
+            document.querySelectorAll('.network-row').forEach(row => {
+                row.classList.remove('selected');
+            });
+            
+            // Sélectionner le cliqué
+            event.target.closest('.network-row').classList.add('selected');
+            selectedNetworkId = networkId;
+            document.getElementById('evilTwinSelect').value = networkId;
+        }
+
+        function submitAnalysis() {
+            const selectedId = document.getElementById('evilTwinSelect').value;
+            const indicators = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+            const explanation = document.getElementById('explanation').value;
+
+            let score = 0;
+            let feedback = [];
+
+            // Vérification de la réponse correcte (réseau 2)
+            if (selectedId === '2') {
+                score += 60;
+                feedback.push('✅ Evil Twin correctement identifié !');
+            } else {
+                feedback.push('❌ Evil Twin incorrect');
+            }
+
+            // Vérification des indicateurs
+            const correctIndicators = ['signal_strong', 'security_open', 'vendor_unknown', 'ssid_duplicate'];
+            const foundCorrect = indicators.filter(ind => correctIndicators.includes(ind));
+            score += foundCorrect.length * 10;
+
+            if (foundCorrect.length > 0) {
+                feedback.push(`✅ ${foundCorrect.length} indicateurs corrects identifiés`);
+            }
+
+            // Bonus explication
+            if (explanation.length > 50) {
+                score += 20;
+                feedback.push('✅ Explication détaillée fournie');
+            }
+
+            showResults(score, feedback);
+        }
+
+        function showResults(score, feedback) {
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('feedback').innerHTML = feedback.join('<br>');
+            document.getElementById('resultsModal').style.display = 'block';
+        }
+
+        function closeResults() {
+            document.getElementById('resultsModal').style.display = 'none';
+        }
+
+        function resetForm() {
+            document.getElementById('evilTwinSelect').value = '';
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            document.getElementById('explanation').value = '';
+            document.querySelectorAll('.network-row').forEach(row => row.classList.remove('selected'));
+        }
+    </script>
+</body>
+</html>

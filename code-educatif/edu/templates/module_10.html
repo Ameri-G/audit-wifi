@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ module.title }} - Plateforme Cyber</title>
+    <link rel="stylesheet" href="{{ url_for('edu.static', filename='css/edu.css') }}">
+    <style>
+    .iot-grid {
+        display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+        gap: 19px; margin: 28px 0 27px 0;
+    }
+    .iot-card {
+        background: #2e182aee;
+        border-radius: 13px;
+        border: 2px solid #ff7ef9bb;
+        box-shadow: 0 3px 13px #ff7ef950;
+        padding: 20px 16px 16px 16px;
+        text-align: center; font-size: 1.08em; color:#fff0fa;
+        transition: box-shadow .17s, transform .13s;
+    }
+    .iot-card .emoji { font-size:2em; }
+    .iot-card.critique { border-color: #ff3535; color:#ffdcdc;}
+    .iot-card.bonus { border-color: #00ffdc; color:#dcfff4;}
+    .iot-card:hover { box-shadow: 0 7px 24px #ff7ef990; transform:scale(1.04);}
+    .alert-iot {
+        background: linear-gradient(90deg,#ff7ef9,#fff700 85%);
+        color: #25002c;
+        padding: 13px 18px; border-radius: 13px;
+        font-weight: bold; margin: 22px 0 18px 0;
+        box-shadow: 0 2px 13px #ff7ef93a;
+    }
+    .etapes-block, .tips-block {
+        background: #232e2eef;
+        border-left: 6px solid #ff7ef9;
+        margin: 27px 0 19px 0; border-radius: 13px;
+        padding: 16px 22px; font-size:1.09em;
+        box-shadow:0 3px 14px #ff7ef944;
+        color:#ffe2fc;
+    }
+    .tips-block li { margin-bottom: 4px;}
+    .modern-infobox { margin:28px 0 0 0; }
+    .quiz-form { margin-top: 25px; }
+    </style>
+</head>
+<body>
+    <div class="edu-container">
+        <a class="edu-back" href="{{ url_for('edu.edu_home') }}">← Modules</a>
+        <h2 style="display:flex;align-items:center;gap:13px;">
+            <span>📡</span> {{ module.title }}
+        </h2>
+
+        <div class="alert-iot">
+            <span>🔗</span>
+            <b>Les objets connectés (IoT) sont partout…</b>  
+            Caméras, ampoules, TV, enceintes, alarmes : si ton WiFi est vulnérable, ta vie privée l’est aussi !
+        </div>
+
+        <h3>🛠️ Exemples d’objets connectés à protéger</h3>
+        <div class="iot-grid">
+            <div class="iot-card">
+                <span class="emoji">📷</span>
+                <b>Caméras de surveillance</b>
+                <div>Risque : piratage, accès à tes images en direct ou vol de vidéos privées.</div>
+            </div>
+            <div class="iot-card">
+                <span class="emoji">💡</span>
+                <b>Ampoules & prises connectées</b>
+                <div>Peuvent servir de point d’entrée à tout le réseau si vulnérables.</div>
+            </div>
+            <div class="iot-card">
+                <span class="emoji">📺</span>
+                <b>TV, enceintes, assistants vocaux</b>
+                <div>Écoutent, collectent des infos, parfois piratables à distance (ex : Google Home, Alexa…)</div>
+            </div>
+            <div class="iot-card">
+                <span class="emoji">🚪</span>
+                <b>Serrures, alarmes, thermostats</b>
+                <div>Un défaut de sécurité peut permettre de désactiver une alarme à distance !</div>
+            </div>
+            <div class="iot-card bonus">
+                <span class="emoji">🚀</span>
+                <b>Objets “DIY” (Raspberry Pi, Arduino…)</b>
+                <div>Bien sécuriser tout ce que tu fabriques/bricoles toi-même !</div>
+            </div>
+        </div>
+
+        <div class="etapes-block">
+            <b>🔒 Sécuriser ses objets connectés : le top 7 à faire</b>
+            <ol>
+                <li><b>Change</b> les mots de passe d’usine (jamais “admin/admin”, “123456”…)</li>
+                <li><b>Crée</b> un WiFi “invité” dédié aux objets connectés (sépare-les du reste du réseau)</li>
+                <li><b>Mets à jour</b> le firmware dès qu’une nouvelle version sort</li>
+                <li><b>Désactive</b> les fonctions inutiles (UPnP, accès à distance, etc.)</li>
+                <li><b>Vérifie</b> régulièrement la liste des appareils connectés à ton WiFi</li>
+                <li><b>Surveille</b> le trafic réseau des objets (ex : outils type Fing, nmap, Pi-hole logs…)</li>
+                <li><b>Préfère</b> les objets compatibles WPA3 ou à minima WPA2-PSK/AES</li>
+            </ol>
+        </div>
+
+        <div class="tips-block">
+            <b>💡 Conseils avancés :</b>
+            <ul>
+                <li>Évite d’acheter des objets connectés sans MAJ de sécurité garanties</li>
+                <li>Si possible : désactive le micro/caméra quand inutilisé</li>
+                <li>Utilise une solution de détection d’intrusion (IDS) pour surveiller le trafic des objets “sensibles”</li>
+                <li>Ne branche pas d’objets inconnus sur le même réseau que tes PC pros/perso</li>
+            </ul>
+        </div>
+
+        <div class="modern-infobox">
+            <b>Scénario :</b>
+            <span style="color:#fff9;">
+                Mehdi a une caméra “pas chère” qui marche bien…  
+                Mais il découvre, grâce à un scan réseau, qu’elle envoie ses vidéos vers un serveur étranger !  
+                En la remplaçant par un modèle réputé et en mettant à jour le mot de passe, il sécurise sa maison.
+            </span>
+        </div>
+
+        <div class="links-pratiques">
+            <b>Pour aller plus loin :</b><br>
+            <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/securiser-objets-connectes-iot" target="_blank">Fiche officielle : Sécuriser les objets connectés (Cybermalveillance.gouv.fr)</a>
+            <a href="https://www.cnil.fr/fr/objets-connectes-et-securite" target="_blank">Objets connectés & sécurité (CNIL)</a>
+            <a href="https://iotsecuritymapping.fr/" target="_blank">Checklist sécurité IoT (iotsecuritymapping.fr)</a>
+        </div>
+
+        <div class="quiz-form">
+            <h3>Quiz interactif : Tes objets sont-ils à l’abri ?</h3>
+            <form id="quiz">
+                <label><b>1. Pourquoi créer un WiFi “invité” pour les objets connectés ?</b></label><br>
+                <input type="radio" name="q1" value="A"> A) Pour faire joli<br>
+                <input type="radio" name="q1" value="B"> B) Pour isoler les objets et limiter les risques<br>
+                <input type="radio" name="q1" value="C"> C) Pour accélérer le réseau<br><br>
+
+                <label><b>2. Que faut-il faire avec le mot de passe d’une caméra connectée ?</b></label><br>
+                <input type="radio" name="q2" value="A"> A) Laisser celui d’usine<br>
+                <input type="radio" name="q2" value="B"> B) Le changer dès l’installation<br>
+                <input type="radio" name="q2" value="C"> C) Le partager à tout le monde<br><br>
+
+                <label><b>3. Quelle MAJ est indispensable pour un objet connecté ?</b></label><br>
+                <input type="radio" name="q3" value="A"> A) La mise à jour du firmware<br>
+                <input type="radio" name="q3" value="B"> B) Le changement de pile<br>
+                <input type="radio" name="q3" value="C"> C) L’ajout de stickers<br><br>
+
+                <label><b>4. UPnP, c’est quoi ?</b></label><br>
+                <input type="radio" name="q4" value="A"> A) Une option à désactiver pour éviter des failles<br>
+                <input type="radio" name="q4" value="B"> B) Un mot de passe<br>
+                <input type="radio" name="q4" value="C"> C) Une appli météo<br><br>
+
+                <button type="button" onclick="checkQuiz()">Valider</button>
+            </form>
+            <div id="quiz-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+    </div>
+    <script>
+    function checkQuiz() {
+        const answers = {q1:"B", q2:"B", q3:"A", q4:"A"};
+        let score = 0, total = 4;
+        for(let i=1;i<=total;i++){
+            let q = document.querySelector('input[name="q'+i+'"]:checked');
+            if(q && q.value === answers["q"+i]) score++;
+        }
+        let result = `Score : ${score}/${total} `;
+        if(score === total) result += "🟢 Parfait ! Tes objets sont en sécurité.";
+        else if(score === total-1) result += "🟢 Très bien, attention à tous les réglages !";
+        else if(score === total-2) result += "🟠 Bon début, mais attention aux failles classiques !";
+        else result += "🔴 Danger : revois le module avant d’installer de nouveaux objets !";
+        document.getElementById("quiz-result").innerHTML = result;
+    }
+    </script>
+</body>
+</html>
+
+

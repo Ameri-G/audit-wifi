@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz final Cybersécurité WiFi</title>
+    <style>
+        html, body { height: 100%; margin:0; padding:0;}
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 40% 15%, #4522a6 0, #2e1559 48%, #13002e 100%);
+            color: #fff;
+            font-family: system-ui, sans-serif;
+            display: flex; flex-direction: column;
+        }
+        .back-to-audit {
+            position: absolute; left: 3vw; top: 30px;
+            text-decoration: none;
+            background: linear-gradient(90deg,#ffdcff 0%,#ff7ef9 100%);
+            color: #3e0048;
+            padding: 12px 32px; border-radius: 999px;
+            font-weight: 600; font-size: 1.1em;
+            box-shadow: 0 2px 12px #ff7ef955;
+            border: none; z-index: 10;
+            letter-spacing: .02em; transition:.15s;
+            font-family: inherit;
+        }
+        .back-to-audit:hover { background:linear-gradient(90deg,#ff7ef9 0%,#ffdcff 100%); transform:scale(1.06);}
+        .quiz-title {
+            color: #fff;
+            text-shadow: 0 5px 30px #0ffb  ;
+            font-size: 2.2em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 60px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: inherit;
+        }
+        .quiz-box {
+            background:rgba(27,14,54,.89);
+            border-radius: 20px;
+            box-shadow:0 6px 40px #0ff7;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            padding: 32px 30px;
+            font-family: inherit;
+        }
+        .question-block {
+            margin-bottom: 33px;
+            padding-bottom: 16px;
+            border-bottom: 1.2px solid #21ffa3a0;
+        }
+        .question-label {
+            font-size: 1.15em;
+            font-weight: 600;
+            color: #ffe000;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .choices {
+            margin-top: 7px;
+            margin-left: 12px;
+        }
+        .choices label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            color: #fff;
+            transition: color .13s;
+        }
+        .choices input[type=radio]:checked + span {
+            color: #00ffc3;
+            font-weight: bold;
+        }
+        .submit-btn {
+            margin: 38px auto 0 auto; display: block;
+            background: linear-gradient(90deg,#ffe000 0%,#ff7ef9 90%);
+            color: #2e1559;
+            font-weight: bold;
+            border: none; border-radius: 15px;
+            padding: 17px 48px; font-size: 1.13em;
+            box-shadow: 0 8px 24px #ffe00032,0 1.5px 0 #ff7ef9;
+            cursor: pointer; transition: background .17s, transform .13s;
+            text-align: center; text-decoration: none;
+            font-family: inherit;
+            font-weight:600;
+        }
+        .submit-btn:hover {
+            background: linear-gradient(90deg,#ff7ef9 0%,#ffe000 100%);
+            transform: scale(1.04);
+            color:#13002e;
+        }
+        .result {
+            text-align:center;
+            font-size:1.7em;
+            font-weight:bold;
+            margin:35px auto 12px auto;
+            color:#12ffd9;
+            text-shadow:0 0 13px #15ffe6cc;
+        }
+        @media (max-width: 850px) {
+            .quiz-box { max-width:98vw; padding:15px 2vw;}
+        }
+        @media (max-width: 600px) {
+            .quiz-title { font-size:1.2em; margin-top:20px;}
+            .back-to-audit { left:2vw; top:9px; padding:9px 12px; font-size:1em;}
+        }
+    </style>
+</head>
+<body>
+    <a class="back-to-audit" href="/">← Revenir à la plateforme d'audit</a>
+    <div class="quiz-title">🎯 Quiz final Cybersécurité WiFi (20 questions)</div>
+    <form class="quiz-box" method="POST" id="quizForm" autocomplete="off">
+        {% set idx = 0 %}
+        {% for q in questions %}
+            <div class="question-block">
+                <span class="question-label">Question {{ loop.index }} : {{ q.text }}</span>
+                <div class="choices">
+                    {% for choice in q.choices %}
+                        <label>
+                            <input type="radio" name="q{{ idx }}" value="{{ loop.index0 }}">
+                            <span>{{ choice }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% set idx = idx + 1 %}
+        {% endfor %}
+        <button class="submit-btn" type="submit">Valider mes réponses</button>
+        {% if score is defined %}
+            <div class="result">Score : {{ score }}/{{ questions|length }}</div>
+        {% endif %}
+    </form>
+</body>
+</html>

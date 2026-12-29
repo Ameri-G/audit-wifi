@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕳️ Lab Man-in-the-Middle</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(15px);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .scenario-section {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .network-diagram {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .diagram-flow {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .diagram-node {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 120px;
+            position: relative;
+        }
+
+        .diagram-node.client {
+            background: rgba(76,175,80,0.2);
+            border: 2px solid #4CAF50;
+        }
+
+        .diagram-node.attacker {
+            background: rgba(244,67,54,0.2);
+            border: 2px solid #f44336;
+            animation: pulse 2s infinite;
+        }
+
+        .diagram-node.server {
+            background: rgba(33,150,243,0.2);
+            border: 2px solid #2196F3;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(244,67,54,0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(244,67,54,0); }
+            100% { box-shadow: 0 0 0 0 rgba(244,67,54,0); }
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: #FFC107;
+        }
+
+        .communication-log {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .comm-entry {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .comm-entry.intercepted {
+            background: rgba(244,67,54,0.2);
+            border-left: 4px solid #f44336;
+        }
+
+        .comm-entry.normal {
+            background: rgba(76,175,80,0.1);
+            border-left: 4px solid #4CAF50;
+        }
+
+        .detection-panel {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .indicator-card {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .indicator-card:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .indicator-card.selected {
+            border-color: #ff6b6b;
+            background: rgba(255,107,107,0.2);
+        }
+
+        .indicator-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .button.primary { background: #4CAF50; color: white; }
+        .button.warning { background: #FF9800; color: white; }
+        .button:hover { transform: translateY(-2px); }
+
+        .certificate-warning {
+            background: rgba(255,193,7,0.2);
+            border: 2px solid #FFC107;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-button" onclick="window.location.href='/labs'">← Retour aux Labs</button>
+            <h1>🕳️ Lab Man-in-the-Middle</h1>
+            <div class="timer">⏱️ <span id="timer">07:00</span></div>
+        </div>
+
+        <div class="scenario-section">
+            <h2>🎭 Scénario : Attaque MITM Active</h2>
+            <p>Une communication entre un client et un serveur web est en cours. Analysez le trafic pour détecter l'attaque Man-in-the-Middle.</p>
+        </div>
+
+        <div class="network-diagram">
+            <h3>🌐 Topologie Réseau</h3>
+            <div class="diagram-flow">
+                <div class="diagram-node client">
+                    <div>👤</div>
+                    <div>Client</div>
+                    <div>192.168.1.10</div>
+                </div>
+                
+                <div class="arrow">→</div>
+                
+                <div class="diagram-node attacker">
+                    <div>🎭</div>
+                    <div>Attaquant</div>
+                    <div>192.168.1.50</div>
+                </div>
+                
+                <div class="arrow">→</div>
+                
+                <div class="diagram-node server">
+                    <div>🖥️</div>
+                    <div>Serveur Web</div>
+                    <div>93.184.216.34</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="communication-log">
+            <h3>📡 Log de Communication</h3>
+            
+            <div class="comm-entry normal">
+                <span>[18:30:01] Client → Serveur: GET /login.html</span>
+                <span class="status">Normal</span>
+            </div>
+            
+            <div class="comm-entry intercepted">
+                <span>[18:30:02] Attaquant → Client: HTTP 200 OK (Certificat modifié)</span>
+                <span class="status">Suspect</span>
+            </div>
+            
+            <div class="comm-entry intercepted">
+                <span>[18:30:05] Client → Attaquant: POST /login (username: john, password: secret123)</span>
+                <span class="status">Intercepté</span>
+            </div>
+            
+            <div class="comm-entry intercepted">
+                <span>[18:30:06] Attaquant → Serveur: POST /login (credentials relayés)</span>
+                <span class="status">Relayé</span>
+            </div>
+            
+            <div class="comm-entry normal">
+                <span>[18:30:07] Serveur → Client: Session établie (via attaquant)</span>
+                <span class="status">Compromis</span>
+            </div>
+        </div>
+
+        <div class="certificate-warning">
+            <h4>⚠️ Alerte Certificat SSL</h4>
+            <p><strong>Certificat présenté :</strong> CN=banking.example.com</p>
+            <p><strong>Émetteur :</strong> SelfSigned-Attacker-CA</p>
+            <p><strong>Empreinte :</strong> FF:EE:DD:CC:BB:AA:99:88:77:66</p>
+            <p><strong>Status :</strong> <span style="color: #ff6b6b;">NON VALIDE - Auto-signé</span></p>
+        </div>
+
+        <div class="detection-panel">
+            <h3>🔍 Détection des Indicateurs MITM</h3>
+            <p>Identifiez les signes d'une attaque Man-in-the-Middle en cours :</p>
+            
+            <div class="indicators-grid">
+                <div class="indicator-card" onclick="toggleIndicator(this, 'certificate_spoofing')">
+                    <div class="indicator-title">
+                        <span>📜</span>
+                        <span>Usurpation de Certificat SSL</span>
+                    </div>
+                    <div class="indicator-desc">
+                        Certificat SSL auto-signé ou non valide présenté au client
+                    </div>
+                </div>
+
+                <div class="indicator-card" onclick="toggleIndicator(this, 'traffic_interception')">
+                    <div class="indicator-title">
+                        <span>📡</span>
+                        <span>Interception de Trafic</span>
+                    </div>
+                    <div class="indicator-desc">
+                        Communications redirigées à travers l'attaquant
+                    </div>
+                </div>
+
+                <div class="indicator-card" onclick="toggleIndicator(this, 'credential_capture')">
+                    <div class="indicator-title">
+                        <span>🔑</span>
+                        <span>Capture d'Identifiants</span>
+                    </div>
+                    <div class="indicator-desc">
+                        Interception des informations de connexion en transit
+                    </div>
+                </div>
+
+                <div class="indicator-card" onclick="toggleIndicator(this, 'session_hijacking')">
+                    <div class="indicator-title">
+                        <span>🎭</span>
+                        <span>Détournement de Session</span>
+                    </div>
+                    <div class="indicator-desc">
+                        Prise de contrôle de la session utilisateur
+                    </div>
+                </div>
+
+                <div class="indicator-card" onclick="toggleIndicator(this, 'dns_spoofing')">
+                    <div class="indicator-title">
+                        <span>🌐</span>
+                        <span>Empoisonnement DNS</span>
+                    </div>
+                    <div class="indicator-desc">
+                        Redirection DNS vers des serveurs malveillants
+                    </div>
+                </div>
+
+                <div class="indicator-card" onclick="toggleIndicator(this, 'arp_poisoning')">
+                    <div class="indicator-title">
+                        <span>🎯</span>
+                        <span>Empoisonnement ARP</span>
+                    </div>
+                    <div class="indicator-desc">
+                        Manipulation des tables ARP pour rediriger le trafic
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="button primary" onclick="submitMITMAnalysis()">✅ Soumettre l'Analyse</button>
+                <button class="button warning" onclick="resetMITMAnalysis()">🔄 Réinitialiser</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultsModal" class="results-modal" style="display:none;">
+        <div class="results-content">
+            <h2>🏆 Résultats de l'Analyse MITM</h2>
+            <div class="score-display" id="finalScore">0</div>
+            <div id="feedback"></div>
+            <button class="button primary" onclick="closeResults()">Continuer</button>
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 420;
+        let selectedIndicators = [];
+
+        // Timer
+        const timer = setInterval(() => {
+            timeLeft--;
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                submitMITMAnalysis();
+            }
+        }, 1000);
+
+        function toggleIndicator(element, indicatorType) {
+            element.classList.toggle('selected');
+            
+            if (element.classList.contains('selected')) {
+                selectedIndicators.push(indicatorType);
+            } else {
+                selectedIndicators = selectedIndicators.filter(i => i !== indicatorType);
+            }
+        }
+
+        function submitMITMAnalysis() {
+            // Indicateurs réellement présents dans le scénario
+            const actualIndicators = [
+                'certificate_spoofing',  // Certificat auto-signé évident
+                'traffic_interception',  // Communications via attaquant
+                'credential_capture'     // Mot de passe intercepté
+            ];
+
+            let score = 0;
+            let feedback = [];
+
+            // Vérifier les détections correctes
+            const correctDetections = selectedIndicators.filter(i => actualIndicators.includes(i));
+            const falsePositives = selectedIndicators.filter(i => !actualIndicators.includes(i));
+            const missedIndicators = actualIndicators.filter(i => !selectedIndicators.includes(i));
+
+            // Calcul du score
+            score += correctDetections.length * 35; // 35 points par bonne détection
+            score -= falsePositives.length * 15;    // -15 points par faux positif
+
+            // Feedback détaillé
+            if (correctDetections.includes('certificate_spoofing')) {
+                feedback.push('✅ Usurpation de certificat SSL détectée !');
+            }
+            if (correctDetections.includes('traffic_interception')) {
+                feedback.push('✅ Interception de trafic identifiée !');
+            }
+            if (correctDetections.includes('credential_capture')) {
+                feedback.push('✅ Capture d\'identifiants détectée !');
+            }
+
+            if (falsePositives.length > 0) {
+                feedback.push(`❌ ${falsePositives.length} faux positif(s) détecté(s)`);
+            }
+
+            if (missedIndicators.length > 0) {
+                feedback.push(`⚠️ ${missedIndicators.length} indicateur(s) manqué(s)`);
+            }
+
+            // Bonus pour détection parfaite
+            if (correctDetections.length === actualIndicators.length && falsePositives.length === 0) {
+                score += 40;
+                feedback.push('🎯 Analyse parfaite ! Attaque MITM entièrement identifiée');
+            }
+
+            // Bonus pour détection rapide
+            if (timeLeft > 300) {
+                score += 20;
+                feedback.push('⚡ Bonus rapidité ! Détection efficace');
+            }
+
+            showResults(Math.max(0, score), feedback);
+        }
+
+        function showResults(score, feedback) {
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('feedback').innerHTML = feedback.join('<br>');
+            document.getElementById('resultsModal').style.display = 'block';
+        }
+
+        function closeResults() {
+            document.getElementById('resultsModal').style.display = 'none';
+        }
+
+        function resetMITMAnalysis() {
+            selectedIndicators = [];
+            document.querySelectorAll('.indicator-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+        }
+    </script>
+</body>
+</html>

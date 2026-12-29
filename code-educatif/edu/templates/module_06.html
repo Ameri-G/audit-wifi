@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ module.title }} - Plateforme Cyber</title>
+    <link rel="stylesheet" href="{{ url_for('edu.static', filename='css/edu.css') }}">
+    <style>
+    .menace-grid {
+        display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+        gap: 19px; margin: 30px 0 27px 0;
+    }
+    .menace-card {
+        background: #2c1822ee;
+        border-radius: 13px;
+        border: 2px solid #ff7994cc;
+        box-shadow: 0 3px 14px #ff799450;
+        padding: 19px 15px 17px 15px;
+        transition: box-shadow .17s, transform .12s;
+        text-align: center; font-size: 1.07em; color:#fff1f7;
+    }
+    .menace-card .emoji { font-size:2em; }
+    .menace-card.critique { border-color: #ff3535; }
+    .menace-card:hover { box-shadow: 0 7px 24px #ff799490; transform:scale(1.03);}
+    .menace-name { font-weight: bold; color: #ff7994; margin-bottom: 7px; }
+    .signs-block, .defense-block {
+        background: #1b2631f4;
+        border-left: 6px solid #ffd700;
+        margin: 28px 0 21px 0; border-radius: 15px;
+        padding: 17px 21px; font-size:1.08em;
+        box-shadow:0 3px 14px #fff6a042;
+        color:#fff8d3;
+    }
+    .alert-menace {
+        background: linear-gradient(90deg,#ff1a5a,#ffe95a 90%);
+        color: #261a00;
+        padding: 13px 18px; border-radius: 13px;
+        font-weight: bold; margin: 20px 0 20px 0;
+        box-shadow: 0 2px 13px #ffed0015;
+    }
+    .defense-block li { margin-bottom: 4px;}
+    .quiz-form { margin-top: 24px; }
+    </style>
+</head>
+<body>
+    <div class="edu-container">
+        <a class="edu-back" href="{{ url_for('edu.edu_home') }}">← Modules</a>
+        <h2 style="display:flex;align-items:center;gap:13px;">
+            <span>🚨</span> {{ module.title }}
+        </h2>
+
+        <div class="alert-menace">
+            <span>⚠️</span>
+            <b>80% des incidents WiFi</b> viennent d’attaques très simples… mais difficiles à repérer !  
+            Savoir reconnaître les signes, c’est déjà se protéger.
+        </div>
+
+        <h3>😈 Les menaces les plus courantes sur un réseau WiFi</h3>
+        <div class="menace-grid">
+            <div class="menace-card critique">
+                <span class="emoji">👿</span>
+                <div class="menace-name">Evil Twin</div>
+                <div>Un faux point d’accès copie le vrai. Les victimes se connectent sans le savoir et se font espionner ou voler leurs identifiants.</div>
+            </div>
+            <div class="menace-card">
+                <span class="emoji">💣</span>
+                <div class="menace-name">Attaque deauth</div>
+                <div>Déconnexion forcée de tous les appareils pour forcer la reconnexion… et intercepter le handshake.</div>
+            </div>
+            <div class="menace-card critique">
+                <span class="emoji">🦹‍♂️</span>
+                <div class="menace-name">Sniffing</div>
+                <div>Un attaquant capte tous les paquets non chiffrés, observe tes sites visités, parfois même des identifiants.</div>
+            </div>
+            <div class="menace-card">
+                <span class="emoji">📲</span>
+                <div class="menace-name">Appareils inconnus connectés</div>
+                <div>Un “intrus” se branche sur le réseau, consomme du débit, espionne ou lance des attaques internes.</div>
+            </div>
+            <div class="menace-card">
+                <span class="emoji">💀</span>
+                <div class="menace-name">Réseaux publics piégés</div>
+                <div>Un WiFi “gratuit” est en fait un leurre, créé pour voler tes données dès que tu t’y connectes.</div>
+            </div>
+        </div>
+
+        <div class="signs-block">
+            <b>🔎 Comment reconnaître une attaque en cours ?</b>
+            <ul>
+                <li>Déconnexions répétées et inhabituelles de tous tes appareils</li>
+                <li>Messages “Mot de passe incorrect” alors qu’il est bon</li>
+                <li>Un réseau WiFi portant le même nom que le tien, mais avec un signal différent</li>
+                <li>Sites web qui refusent d’afficher le cadenas HTTPS</li>
+                <li>Appareils inconnus connectés à la box (vérifier dans l’interface admin)</li>
+                <li>Débit soudainement très lent, latence anormale</li>
+            </ul>
+        </div>
+
+        <div class="defense-block">
+            <b>🛡️ Les réflexes pour contrer ces menaces :</b>
+            <ul>
+                <li>Choisir un mot de passe WiFi long et unique (pas “12345678” ou “freebox”)</li>
+                <li>Désactiver WPS et changer les mots de passe par défaut</li>
+                <li>Mettre à jour régulièrement la box/routeur</li>
+                <li>Activer les notifications ou l’alerte de connexion sur ta box</li>
+                <li>Se méfier des WiFi publics, utiliser un VPN si besoin</li>
+                <li>Vérifier dans l’admin de la box la liste des appareils connectés</li>
+                <li>Si tu suspectes une attaque : change le mot de passe, redémarre la box, contacte ton FAI</li>
+            </ul>
+        </div>
+
+        <div class="modern-infobox">
+            <b>Scénario :</b>  
+            <span style="color:#fff9;">
+                Malik se connecte à “Freebox_Maison”, comme d’habitude. Mais il y a maintenant “Freebox_Maison_5Ghz”… étrange !  
+                Il tente de se connecter, mais le WiFi plante sans arrêt.  
+                Après vérification, il découvre que c’était un Evil Twin, qui tentait de piéger tout le quartier.
+            </span>
+        </div>
+
+        <div class="links-pratiques">
+            <b>Pour approfondir :</b><br>
+            <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/securiser-wifi" target="_blank">Checklist officielle : Sécuriser son WiFi</a>
+            <a href="https://www.zdnet.fr/guide-achat/wifi-public-comment-rester-en-securite-39946928.htm" target="_blank">Guide : Se protéger sur un WiFi public</a>
+            <a href="https://www.youtube.com/watch?v=Vs8tPngf1Lg" target="_blank">Vidéo : Comment repérer un WiFi piégé ?</a>
+        </div>
+
+        <div class="quiz-form">
+            <h3>Quiz interactif : Sauras-tu reconnaître les menaces ?</h3>
+            <form id="quiz">
+                <label><b>1. Que signifie l’apparition d’un nouveau réseau WiFi avec le même nom que le tien ?</b></label><br>
+                <input type="radio" name="q1" value="A"> A) Mise à jour automatique<br>
+                <input type="radio" name="q1" value="B"> B) Probablement un Evil Twin<br>
+                <input type="radio" name="q1" value="C"> C) Bug sans gravité<br><br>
+
+                <label><b>2. Si tu es sans cesse déconnecté du WiFi, que faire ?</b></label><br>
+                <input type="radio" name="q2" value="A"> A) Ignorer, ça va passer<br>
+                <input type="radio" name="q2" value="B"> B) Vérifier la sécurité de ton réseau<br>
+                <input type="radio" name="q2" value="C"> C) Changer d’opérateur tout de suite<br><br>
+
+                <label><b>3. Comment vérifier s’il y a des intrus sur ton WiFi ?</b></label><br>
+                <input type="radio" name="q3" value="A"> A) Regarder dans l’interface admin la liste des appareils connectés<br>
+                <input type="radio" name="q3" value="B"> B) Lancer un film en streaming<br>
+                <input type="radio" name="q3" value="C"> C) Utiliser le même mot de passe partout<br><br>
+
+                <label><b>4. Face à un WiFi public, le réflexe le plus sûr ?</b></label><br>
+                <input type="radio" name="q4" value="A"> A) Ne pas entrer de données sensibles, ou utiliser un VPN<br>
+                <input type="radio" name="q4" value="B"> B) Mettre son mot de passe bancaire<br>
+                <input type="radio" name="q4" value="C"> C) Partager la connexion avec tout le monde<br><br>
+
+                <button type="button" onclick="checkQuiz()">Valider</button>
+            </form>
+            <div id="quiz-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+    </div>
+    <script>
+    function checkQuiz() {
+        const answers = {q1:"B", q2:"B", q3:"A", q4:"A"};
+        let score = 0, total = 4;
+        for(let i=1;i<=total;i++){
+            let q = document.querySelector('input[name="q'+i+'"]:checked');
+            if(q && q.value === answers["q"+i]) score++;
+        }
+        let result = `Score : ${score}/${total} `;
+        if(score === total) result += "🟢 Impeccable ! Tu repères les menaces comme un pro.";
+        else if(score === total-1) result += "🟢 Presque parfait, révise un point.";
+        else if(score === total-2) result += "🟠 Bien mais attention, certaines attaques sont sournoises !";
+        else result += "🔴 Attention, relis bien le module pour ne pas tomber dans le piège !";
+        document.getElementById("quiz-result").innerHTML = result;
+    }
+    </script>
+</body>
+</html>

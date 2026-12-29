@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ module.title }} - Plateforme Cyber</title>
+    <link rel="stylesheet" href="{{ url_for('edu.static', filename='css/edu.css') }}">
+    <style>
+    .adblock-grid {
+        display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+        gap: 19px; margin: 30px 0 28px 0;
+    }
+    .adblock-card {
+        background: #252018f8;
+        border-radius: 13px;
+        border: 2px solid #a6ff00b7;
+        box-shadow: 0 3px 13px #a6ff0044;
+        padding: 19px 17px 15px 17px;
+        text-align: center; font-size: 1.09em; color:#f3ffe3;
+        transition: box-shadow .17s, transform .12s;
+    }
+    .adblock-card .emoji { font-size:2em; }
+    .adblock-card.critique { border-color: #ff3535; color:#ffdcdc;}
+    .adblock-card.bonus { border-color: #11ff90; color:#dcfff4;}
+    .adblock-card:hover { box-shadow: 0 7px 28px #a6ff0090; transform:scale(1.04);}
+    .alert-adblock {
+        background: linear-gradient(90deg,#a6ff00,#fff700 85%);
+        color: #271e00;
+        padding: 13px 19px; border-radius: 13px;
+        font-weight: bold; margin: 22px 0 19px 0;
+        box-shadow: 0 2px 14px #11ff902a;
+    }
+    .etapes-block, .tips-block {
+        background: #1e2d12ef;
+        border-left: 6px solid #a6ff00;
+        margin: 27px 0 19px 0; border-radius: 13px;
+        padding: 16px 22px; font-size:1.08em;
+        box-shadow:0 3px 14px #a6ff0030;
+        color:#faffd0;
+    }
+    .tips-block li { margin-bottom: 4px;}
+    .modern-infobox { margin:26px 0 0 0; }
+    .quiz-form { margin-top: 26px; }
+    </style>
+</head>
+<body>
+    <div class="edu-container">
+        <a class="edu-back" href="{{ url_for('edu.edu_home') }}">← Modules</a>
+        <h2 style="display:flex;align-items:center;gap:13px;">
+            <span>🚫</span> {{ module.title }}
+        </h2>
+
+        <div class="alert-adblock">
+            <span>🛑</span>
+            <b>Les pubs, trackers et malwares…</b>  
+            Touchent TOUS les appareils connectés : ordi, TV, console, objets connectés !
+            <br>Bloquer à la source, c’est se protéger partout.
+        </div>
+
+        <h3>🛡️ Solutions pour bloquer pubs et trackers sur le WiFi</h3>
+        <div class="adblock-grid">
+            <div class="adblock-card">
+                <span class="emoji">🟩</span>
+                <b>Pi-hole</b>
+                <div>Petit boîtier (ou VM, Docker…) qui bloque pubs & malwares pour TOUT le réseau via DNS filtrant.</div>
+            </div>
+            <div class="adblock-card">
+                <span class="emoji">🧱</span>
+                <b>DNS filtrant</b>
+                <div>Utiliser un DNS “propre” (AdGuard, NextDNS, Quad9…) bloque pubs, phishing & contenus indésirables.</div>
+            </div>
+            <div class="adblock-card bonus">
+                <span class="emoji">🔌</span>
+                <b>Extensions navigateur</b>
+                <div>uBlock Origin, Privacy Badger… protègent chaque navigateur, mais pas la TV ni les objets connectés !</div>
+            </div>
+            <div class="adblock-card critique">
+                <span class="emoji">❌</span>
+                <b>“Rien faire”</b>
+                <div>Laisse entrer pubs, malwares, traqueurs sur tous les écrans de la maison.</div>
+            </div>
+        </div>
+
+        <div class="etapes-block">
+            <b>🚀 Installer Pi-hole : la solution radicale</b>
+            <ol>
+                <li><b>Prépare</b> un Raspberry Pi (ou un PC, VM, conteneur Docker)</li>
+                <li><b>Installe</b> Pi-hole (commande : <code>curl -sSL https://install.pi-hole.net | bash</code>)</li>
+                <li><b>Configure</b> ta box pour utiliser Pi-hole comme DNS principal</li>
+                <li><b>Profite</b> d’un réseau propre : moins de pubs, plus de rapidité, moins de risques de malware !</li>
+            </ol>
+        </div>
+
+        <div class="tips-block">
+            <b>🧠 Conseils bonus :</b>
+            <ul>
+                <li>Adopte un DNS public filtrant (AdGuard, NextDNS, OpenDNS) si tu ne veux pas gérer un Pi-hole</li>
+                <li>Mets à jour Pi-hole/ton DNS régulièrement pour bloquer les nouvelles menaces</li>
+                <li>Active l’option “blocklists” pour filtrer encore plus (malwares, sites de phishing…)</li>
+                <li>Utilise une extension navigateur EN PLUS du filtrage réseau pour un bouclier maximal</li>
+                <li>Vérifie les logs Pi-hole pour repérer les tentatives suspectes</li>
+            </ul>
+        </div>
+
+        <div class="modern-infobox">
+            <b>Scénario :</b>
+            <span style="color:#fff9;">
+                Sarah en avait marre des pubs sur la télé connectée et son smartphone.  
+                Elle installe Pi-hole sur un vieux Raspberry : toutes les pubs disparaissent… même sur sa console !
+            </span>
+        </div>
+
+        <div class="links-pratiques">
+            <b>Pour aller plus loin :</b><br>
+            <a href="https://pi-hole.net/" target="_blank">Site officiel Pi-hole</a>
+            <a href="https://adguard-dns.io/fr/public-dns.html" target="_blank">AdGuard DNS public (gratuit)</a>
+            <a href="https://www.nextdns.io/fr" target="_blank">NextDNS (puissant, gratuit limité)</a>
+            <a href="https://www.futura-sciences.com/tech/questions-reponses/securite-comment-installer-pi-hole-bloquer-pubs-dns-17392/" target="_blank">Installer Pi-hole pas à pas (Futura Sciences)</a>
+        </div>
+
+        <div class="quiz-form">
+            <h3>Quiz interactif : Pubs et trackers… OUT ?</h3>
+            <form id="quiz">
+                <label><b>1. Pi-hole, ça sert à quoi ?</b></label><br>
+                <input type="radio" name="q1" value="A"> A) Accélérer la connexion<br>
+                <input type="radio" name="q1" value="B"> B) Bloquer pubs et malwares pour tout le réseau<br>
+                <input type="radio" name="q1" value="C"> C) Cuisiner des cookies<br><br>
+
+                <label><b>2. Un DNS filtrant, c’est…</b></label><br>
+                <input type="radio" name="q2" value="A"> A) Un service qui bloque certains sites<br>
+                <input type="radio" name="q2" value="B"> B) Une extension Chrome<br>
+                <input type="radio" name="q2" value="C"> C) Un routeur<br><br>
+
+                <label><b>3. Les extensions navigateur suffisent-elles à tout bloquer ?</b></label><br>
+                <input type="radio" name="q3" value="A"> A) Non, il faut aussi bloquer côté réseau<br>
+                <input type="radio" name="q3" value="B"> B) Oui, c’est magique<br>
+                <input type="radio" name="q3" value="C"> C) Seulement pour les mails<br><br>
+
+                <label><b>4. Pourquoi mettre à jour Pi-hole ou son DNS ?</b></label><br>
+                <input type="radio" name="q4" value="A"> A) Pour bloquer les nouvelles pubs/malwares<br>
+                <input type="radio" name="q4" value="B"> B) Pour décorer son Raspberry<br>
+                <input type="radio" name="q4" value="C"> C) Pour jouer à Fortnite<br><br>
+
+                <button type="button" onclick="checkQuiz()">Valider</button>
+            </form>
+            <div id="quiz-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+    </div>
+    <script>
+    function checkQuiz() {
+        const answers = {q1:"B", q2:"A", q3:"A", q4:"A"};
+        let score = 0, total = 4;
+        for(let i=1;i<=total;i++){
+            let q = document.querySelector('input[name="q'+i+'"]:checked');
+            if(q && q.value === answers["q"+i]) score++;
+        }
+        let result = `Score : ${score}/${total} `;
+        if(score === total) result += "🟢 Excellent, tu protèges vraiment tout ton réseau !";
+        else if(score === total-1) result += "🟢 Très bien, presque un expert du filtrage pub.";
+        else if(score === total-2) result += "🟠 Retiens bien les astuces pour éviter pubs et malwares !";
+        else result += "🔴 Attention : laisse pas la pub te traquer !";
+        document.getElementById("quiz-result").innerHTML = result;
+    }
+    </script>
+</body>
+</html>
+

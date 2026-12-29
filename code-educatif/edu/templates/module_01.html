@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ module.title }} - Plateforme Cyber</title>
+    <link rel="stylesheet" href="{{ url_for('edu.static', filename='css/edu.css') }}">
+    <style>
+    .modern-infobox {
+        background: linear-gradient(90deg,#00ffab15,#0080ff10 85%);
+        border-left: 5px solid #00ffc6;
+        padding: 18px 22px;
+        margin: 25px 0 25px 0;
+        border-radius: 15px;
+        font-size: 1.08em;
+        box-shadow: 0 3px 16px #00ffc429;
+    }
+    .protocol-grid {
+        display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+        gap: 17px; margin: 25px 0 23px 0;
+    }
+    .protocol-card {
+        background: #151c24f5;
+        border-radius: 12px;
+        border: 2.2px solid #00ffc680;
+        padding: 23px 17px 18px 17px;
+        text-align: center;
+        transition: box-shadow .2s, transform .17s;
+        box-shadow: 0 2px 14px #00ffbc16;
+        font-size: 1.04em;
+    }
+    .protocol-card span { font-size: 2.0em; }
+    .protocol-card.wep { border-color: #ff2424bb; }
+    .protocol-card.wpa { border-color: #ffaa00c0;}
+    .protocol-card.wpa2 { border-color: #07d5ffde;}
+    .protocol-card.wpa3 { border-color: #0f0;}
+    .protocol-card:hover { box-shadow:0 6px 32px #00ffedb5; transform: scale(1.03);}
+    .alert-warning {
+        background: linear-gradient(90deg, #ff6262 0%, #ffbb2e 100%);
+        color: #1c1c1c;
+        padding: 15px 18px;
+        border-radius: 13px;
+        font-weight: bold;
+        box-shadow: 0 2px 16px #ff353542;
+        margin-bottom: 22px;
+        margin-top: 22px;
+    }
+    .illustration-row {
+        display: flex; gap:28px; flex-wrap: wrap; margin: 36px 0 30px 0;
+        justify-content: center; align-items: flex-end;
+    }
+    .illu-box {
+        flex: 1 1 300px;
+        background: #1b222a;
+        border-radius: 12px;
+        border: 1.5px solid #00ffc690;
+        box-shadow: 0 2px 9px #00ffc421;
+        padding: 13px 16px;
+        min-width: 240px;
+        text-align: center;
+    }
+    .illu-box img {
+        margin-bottom: 10px; margin-top: 8px; border-radius: 9px; box-shadow: 0 2px 8px #00ffea16;
+        max-width: 90%; max-height: 140px;
+    }
+    .illu-title { color: #00ffc6; font-weight: bold; margin-bottom: 5px;}
+    .scenario-block {
+        background: #121b1f;
+        border-left: 5px solid #0080ff;
+        margin: 35px 0 30px 0;
+        padding: 22px 24px;
+        border-radius: 16px;
+        font-size: 1.1em;
+        box-shadow: 0 4px 20px #0099ff14;
+        color: #e4f6ff;
+    }
+    .links-pratiques {
+        margin: 35px 0 0 0;
+        background: #193d2eeb;
+        border-radius: 12px;
+        border-left: 5px solid #00ffbb;
+        padding: 16px 19px;
+        box-shadow: 0 2px 14px #00ffd033;
+    }
+    .links-pratiques a {
+        color: #1ee7c7; font-weight: bold;
+        margin-right: 12px;
+        text-decoration: underline dashed;
+    }
+    .quiz-form { margin-top: 23px;}
+    </style>
+</head>
+<body>
+    <div class="edu-container">
+        <a class="edu-back" href="{{ url_for('edu.edu_home') }}">← Modules</a>
+        <h2 style="display:flex;align-items:center;gap:14px;">
+            <span>📡</span> {{ module.title }}
+        </h2>
+
+        <div class="modern-infobox">
+            <b>Le savais-tu ?</b>  
+            Plus de <span style="color:#00ffc6;font-weight:600">70 %</span> des attaques sur les réseaux domestiques proviennent de failles WiFi mal corrigées ou de mots de passe trop faibles.
+        </div>
+
+        <h3>🌐 Le WiFi : confort… et failles potentielles</h3>
+        <p>
+            Le WiFi connecte tous tes appareils sans fil. Mais il expose tes données si la sécurité n'est pas optimale.<br>
+            Un hacker proche de chez toi, un voisin un peu trop curieux, ou un hotspot public : chaque connexion peut devenir une cible potentielle !
+        </p>
+
+        <div class="alert-warning">
+            <span>❗</span> <b>Attention :</b> Un réseau non protégé, c’est comme laisser sa porte d’entrée ouverte !
+        </div>
+
+        <h3 style="margin-top:36px;">🔐 Les protocoles WiFi : du pire au meilleur</h3>
+        <div class="protocol-grid">
+            <div class="protocol-card wep">
+                <span>🔓 WEP</span>
+                <div style="color:#ff2424;margin-top:9px;font-weight:600">Obsolète</div>
+                <p>Crackable en moins d’1 min avec un simple PC portable.<br>
+                Jamais utiliser, à bannir !</p>
+            </div>
+            <div class="protocol-card wpa">
+                <span>🟠 WPA</span>
+                <div style="color:#ffbb22;margin-top:9px;font-weight:600">Dépassé</div>
+                <p>Mieux que WEP, mais faible (attaques TKIP, rainbow tables).</p>
+            </div>
+            <div class="protocol-card wpa2">
+                <span>🔵 WPA2</span>
+                <div style="color:#0af;margin-top:9px;font-weight:600">Standard</div>
+                <p>Sécurisé <b>si</b> mot de passe solide. Attaques possibles via brute force/dico si mot de passe faible.</p>
+            </div>
+            <div class="protocol-card wpa3">
+                <span>🟢 WPA3</span>
+                <div style="color:#0f0;margin-top:9px;font-weight:600">Recommandé</div>
+                <p>Le top actuel : protège même si un attaquant a observé un handshake.<br>
+                <b>À privilégier !</b></p>
+            </div>
+        </div>
+
+        <div class="modern-infobox">
+            <b>À retenir :</b> <span style="color:#ff3535;">N'utilise jamais WEP</span> ni un mot de passe court. <span style="color:#00ffc6;">Privilégie WPA2 ou WPA3</span> avec une clé solide !
+        </div>
+
+        <div class="illustration-row">
+            <div class="illu-box">
+                <div class="illu-title">Réseau protégé</div>
+                <img src="https://img.icons8.com/external-smashingstocks-detailed-outline-smashing-stocks/344/external-wifi-connection-5g-smashingstocks-detailed-outline-smashing-stocks.png" alt="wifi secure" />
+                <p>Trafic chiffré, accès filtré.<br><span style="color:#00ff7b;">Sécurité élevée</span></p>
+            </div>
+            <div class="illu-box">
+                <div class="illu-title">Réseau non protégé</div>
+                <img src="https://img.icons8.com/external-flatart-icons-outline-flatarticons/344/external-wifi-hacking-cryptocurrency-flatart-icons-outline-flatarticons.png" alt="wifi hack" />
+                <p>Tout le monde peut lire ou intercepter ton trafic.<br><span style="color:#ff5a5a;">DANGER</span></p>
+            </div>
+        </div>
+
+        <h3>🛡️ Checklist sécurité pour chez toi</h3>
+        <ul>
+            <li>Active <b>WPA2</b> ou <b>WPA3</b> uniquement (<span style="color:#f00;">jamais WEP</span>)</li>
+            <li>Choisis un mot de passe long, unique et complexe (pas de prénom/123456)</li>
+            <li>Désactive le WPS (faille connue sur certains modèles)</li>
+            <li>Change le mot de passe d'administration de ta box</li>
+            <li>Mets à jour régulièrement le firmware de ton routeur/box</li>
+            <li>Cache le SSID seulement si besoin (attention : ce n'est pas une vraie protection)</li>
+            <li>Active le “filtrage par adresse MAC” pour limiter les accès</li>
+        </ul>
+
+        <div class="scenario-block">
+            <b>Scénario réel :</b><br>
+            <span style="color:#ffa;">Imagine : tu connectes ton téléphone sur un WiFi "GRATUIT_CAFE" sans mot de passe.<br>
+            Un hacker, assis dans la salle, lance un logiciel qui capte tout ce que tu fais sur internet : sites visités, parfois même mots de passe si pas de HTTPS...<br>
+            Pire : il peut injecter des fausses pages, ou tenter de pirater ton appareil.<br>
+            Voilà pourquoi <span style="color:#0f0;">tu ne dois jamais te connecter à un WiFi ouvert sans protection</span>.</span>
+        </div>
+
+        <h3>🚀 Pour aller plus loin</h3>
+        <ul>
+            <li><b>Teste la sécurité de ton WiFi</b> : va dans les réglages de ta box, regarde le protocole et change le mot de passe si besoin !</li>
+            <li>Entraîne-toi à reconnaître un WiFi dangereux : nom bizarre, pas de mot de passe = danger !</li>
+        </ul>
+
+        <div class="links-pratiques">
+            <b>Liens pratiques :</b><br>
+            <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/securiser-wifi" target="_blank">Guide officiel : Sécuriser son WiFi</a>
+            <a href="https://haveibeenpwned.com/" target="_blank">Vérifier si son mail a été piraté</a>
+        </div>
+
+        <div class="quiz-form">
+            <h3>Quiz interactif : Teste tes bases</h3>
+            <form id="quiz">
+                <label><b>1. Quel protocole WiFi est le plus robuste actuellement ?</b></label><br>
+                <input type="radio" name="q1" value="A"> A) WEP<br>
+                <input type="radio" name="q1" value="B"> B) WPA2<br>
+                <input type="radio" name="q1" value="C"> C) WPA3<br>
+                <input type="radio" name="q1" value="D"> D) WPA<br><br>
+
+                <label><b>2. Quel est le principal risque d’un WiFi “ouvert” ?</b></label><br>
+                <input type="radio" name="q2" value="A"> A) Réseau plus rapide<br>
+                <input type="radio" name="q2" value="B"> B) Espionnage facile du trafic<br>
+                <input type="radio" name="q2" value="C"> C) Batterie consommée<br>
+                <input type="radio" name="q2" value="D"> D) Changement d’opérateur<br><br>
+
+                <label><b>3. Quel geste te protège le plus ?</b></label><br>
+                <input type="radio" name="q3" value="A"> A) Masquer le SSID<br>
+                <input type="radio" name="q3" value="B"> B) Utiliser WEP<br>
+                <input type="radio" name="q3" value="C"> C) Mot de passe complexe + WPA2/WPA3<br>
+                <input type="radio" name="q3" value="D"> D) Aucun<br><br>
+
+                <label><b>4. À quoi sert la mise à jour du firmware du routeur ?</b></label><br>
+                <input type="radio" name="q4" value="A"> A) Changer la couleur du voyant<br>
+                <input type="radio" name="q4" value="B"> B) Corriger des failles de sécurité<br>
+                <input type="radio" name="q4" value="C"> C) Augmenter la portée<br>
+                <input type="radio" name="q4" value="D"> D) Rien<br><br>
+
+                <button type="button" onclick="checkQuiz()">Valider mes réponses</button>
+            </form>
+            <div id="quiz-result" style="margin-top:15px;font-weight:bold;"></div>
+        </div>
+    </div>
+
+    <script>
+    function checkQuiz() {
+        const answers = {
+            q1: "C",
+            q2: "B",
+            q3: "C",
+            q4: "B"
+        };
+        let score = 0, total = 4;
+        for (let i = 1; i <= total; i++) {
+            let q = document.querySelector('input[name="q'+i+'"]:checked');
+            if (q && q.value === answers["q"+i]) score++;
+        }
+        let result = `Score : ${score}/${total} `;
+        if(score === total) result += "💯 Excellent : tu as tout compris, continue comme ça !";
+        else if(score === total-1) result += "🟢 Très bien, révise juste un détail.";
+        else if(score === total-2) result += "🟠 Pas mal, mais revois les parties manquées.";
+        else result += "🔴 À revoir : prends le temps de relire le module !";
+        document.getElementById("quiz-result").innerHTML = result;
+    }
+    </script>
+</body>
+</html>
